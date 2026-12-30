@@ -6,7 +6,8 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const pool = require("./config/database");
 const adminAuthRoutes = require("./routes/adminAuth");
-
+const adminPackagesRoutes = require("./routes/adminPackages");
+const publicPackagesRoutes = require("./routes/publicPackages");
 const app = express();
 
 app.disable("x-powered-by");
@@ -66,7 +67,8 @@ app.get("/api/health", async (req, res) => {
 });
 
 app.use("/api/admin/auth", adminAuthRoutes);
-
+app.use("/api/admin/packages", adminPackagesRoutes);
+app.use("/api/packages", publicPackagesRoutes);
 app.use((req, res) => {
   res.status(404).json({
     success: false,
