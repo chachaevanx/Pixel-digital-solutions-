@@ -1,39 +1,44 @@
-const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
 function adminAuth(req, res, next) {
-  const header = req.headers.authorization;
+  const expectedSecret = process.env.ADMIN_ACCESS_SECRET;
+  const header = req.headers.authorization || "";
 
-  if (!header || !header.startsWith("Bearer ")) {
-    return res.status(401).json({
+  if (!expectedSecret || expectedSecret.length < 32) {
+    return res.status(503).json({
       success: false,
-      message: "Administrator authentication required"
+      message: "Private administrator access is not configured"
     });
   }
 
-  const token = header.split(" ")[1];
-
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    if (decoded.role !== "admin") {
-      return res.status(403).json({
-        success: false,
-        message: "Administrator access only"
-      });
-    }
-
-    req.admin = {
-      id: decoded.id,
-      email: decoded.email
-    };
-
-    next();
-  } catch (error) {
+  if (!header.startsWith("Bearer ")) {
     return res.status(401).json({
       success: false,
-      message: "Invalid or expired session"
+      message: "Private administrator access required"
     });
   }
+
+  const suppliedSecret = header.slice(7);
+
+  const expected = Buffer.from(expectedSecret);
+  const supplied = Buffer.from(suppliedSecret);
+
+  if (
+    supplied.length !== expected.length ||
+    !crypto.timingSafeEqual(supplied, expected)
+  ) {
+    return res.status(401).json({
+      success: false,
+      message: "Invalid or expired private access link"
+    });
+  }
+
+  req.admin = {
+    id: null,
+    email: "private-link-admin"
+  };
+
+  next();
 }
 
 module.exports = adminAuth;
