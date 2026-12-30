@@ -5,77 +5,335 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b35">
 <title>Buy Data & Airtime | PIXEL DIGITAL SOLUTIONS</title>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--navy:#071b35;--blue:#1769df;--cyan:#35d5ff;--purple:#9d65ff;--green:#0bdb9c;--white:#fff}
+:root{
+--navy:#071b35;
+--blue:#1769df;
+--cyan:#35d5ff;
+--purple:#9d65ff;
+--green:#0bdb9c;
+--white:#fff;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'DM Sans',sans-serif;background:#06152c;color:white;min-height:100vh;overflow-x:hidden}
+body{
+font-family:'DM Sans',sans-serif;
+background:#06152c;
+color:white;
+min-height:100vh;
+overflow-x:hidden
+}
 a{color:inherit;text-decoration:none}
-.background{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 15%,#18386c,transparent 45%),radial-gradient(ellipse at 90% 80%,#36165b,transparent 40%),#06152c;overflow:hidden}
-.orb{position:absolute;width:350px;height:350px;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 12s infinite alternate}
+.background{
+position:fixed;
+inset:0;
+z-index:-2;
+background:
+radial-gradient(ellipse at 15% 15%,#18386c,transparent 45%),
+radial-gradient(ellipse at 90% 80%,#36165b,transparent 40%),
+#06152c;
+overflow:hidden
+}
+.orb{
+position:absolute;
+width:350px;
+height:350px;
+border-radius:50%;
+filter:blur(90px);
+opacity:.35;
+animation:float 12s infinite alternate
+}
 .orb.one{background:#1769df;left:-150px;top:5%}
 .orb.two{background:#853bff;right:-150px;top:40%}
-@keyframes float{to{transform:translate(100px,80px) scale(1.2)}}
-.sparkle{position:fixed;width:3px;height:3px;background:white;border-radius:50%;box-shadow:0 0 12px 3px #65bfff;animation:twinkle 3s infinite alternate;pointer-events:none;z-index:-1}
-@keyframes twinkle{to{opacity:1;transform:scale(1.8)}}
+@keyframes float{
+to{transform:translate(100px,80px) scale(1.2)}
+}
+.sparkle{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 12px 3px #65bfff;
+animation:twinkle 3s infinite alternate;
+pointer-events:none;
+z-index:-1
+}
+@keyframes twinkle{
+to{opacity:1;transform:scale(1.8)}
+}
 .container{width:min(1050px,92%);margin:auto}
-header{background:#051329d9;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff15;position:sticky;top:0;z-index:10}
-nav{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-family:'Outfit';font-size:19px;font-weight:800}
-.brand small{display:block;color:var(--cyan);font-size:9px;letter-spacing:4px}
-.back{border:1px solid #ffffff40;border-radius:30px;padding:10px 17px;font-size:13px}
+header{
+background:#051329d9;
+backdrop-filter:blur(15px);
+border-bottom:1px solid #ffffff15;
+position:sticky;
+top:0;
+z-index:10
+}
+nav{
+min-height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px
+}
+.brand{
+font-family:'Outfit';
+font-size:19px;
+font-weight:800
+}
+.brand small{
+display:block;
+color:var(--cyan);
+font-size:9px;
+letter-spacing:4px
+}
+.back{
+border:1px solid #ffffff40;
+border-radius:30px;
+padding:10px 17px;
+font-size:13px
+}
 .hero{text-align:center;padding:60px 0 30px}
-.tag{display:inline-block;padding:8px 15px;border:1px solid #56b9ff55;background:#ffffff0c;color:#9edcff;border-radius:30px;font-size:11px;letter-spacing:2px;font-weight:800}
-h1{font-family:'Outfit';font-size:clamp(34px,6vw,55px);margin:18px 0 10px}
-.gradient{background:linear-gradient(90deg,#5edcff,#a084ff,#e5a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{
+display:inline-block;
+padding:8px 15px;
+border:1px solid #56b9ff55;
+background:#ffffff0c;
+color:#9edcff;
+border-radius:30px;
+font-size:11px;
+letter-spacing:2px;
+font-weight:800
+}
+h1{
+font-family:'Outfit';
+font-size:clamp(34px,6vw,55px);
+margin:18px 0 10px
+}
+.gradient{
+background:linear-gradient(90deg,#5edcff,#a084ff,#e5a6ff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent
+}
 .hero p{color:#b8cbe3;font-size:14px}
-.panel{max-width:760px;margin:30px auto 80px;padding:30px;border-radius:22px;border:1px solid #ffffff25;background:linear-gradient(145deg,#ffffff13,#ffffff06);backdrop-filter:blur(16px);box-shadow:0 20px 65px #0005}
-.panel h2{font-family:'Outfit';font-size:22px;margin-bottom:20px}
+.panel{
+max-width:760px;
+margin:30px auto 80px;
+padding:30px;
+border-radius:22px;
+border:1px solid #ffffff25;
+background:linear-gradient(145deg,#ffffff13,#ffffff06);
+backdrop-filter:blur(16px);
+box-shadow:0 20px 65px #0005
+}
+.panel h2{
+font-family:'Outfit';
+font-size:22px;
+margin-bottom:20px
+}
 .field{margin-bottom:22px}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:9px;color:#dceaff}
-.networks,.types{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+label{
+display:block;
+font-size:13px;
+font-weight:700;
+margin-bottom:9px;
+color:#dceaff
+}
+.networks,.types{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px
+}
 .types{grid-template-columns:repeat(3,1fr)}
-.choice{border:1px solid #ffffff30;background:#ffffff09;color:white;border-radius:12px;padding:16px 10px;text-align:center;cursor:pointer;transition:.25s;font-family:inherit;font-weight:700}
-.choice:hover,.choice.active{border-color:var(--cyan);background:#1769df35;box-shadow:0 0 20px #1769df35;transform:translateY(-2px)}
-.choice .emoji{display:block;font-size:24px;margin-bottom:7px}
-input,select{width:100%;padding:15px;border-radius:10px;border:1px solid #ffffff35;background:#071b35;color:white;font-family:inherit;font-size:15px;outline:none}
-input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 15px #1769df44}
-select option{background:#071b35;color:white}
-.package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.package{padding:17px 10px;border:1px solid #ffffff25;background:#ffffff08;color:white;border-radius:12px;cursor:pointer;text-align:center;transition:.25s;font-family:inherit}
-.package:hover,.package.active{border-color:var(--cyan);background:#1769df35;box-shadow:0 0 18px #1769df33}
+.choice{
+border:1px solid #ffffff30;
+background:#ffffff09;
+color:white;
+border-radius:12px;
+padding:16px 10px;
+text-align:center;
+cursor:pointer;
+transition:.25s;
+font-family:inherit;
+font-weight:700
+}
+.choice:hover,.choice.active{
+border-color:var(--cyan);
+background:#1769df35;
+box-shadow:0 0 20px #1769df35;
+transform:translateY(-2px)
+}
+.choice .emoji{
+display:block;
+font-size:24px;
+margin-bottom:7px
+}
+input,select{
+width:100%;
+padding:15px;
+border-radius:10px;
+border:1px solid #ffffff35;
+background:#071b35;
+color:white;
+font-family:inherit;
+font-size:15px;
+outline:none
+}
+input:focus,select:focus{
+border-color:var(--cyan);
+box-shadow:0 0 15px #1769df44
+}
+.package-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px
+}
+.package{
+padding:17px 10px;
+border:1px solid #ffffff25;
+background:#ffffff08;
+color:white;
+border-radius:12px;
+cursor:pointer;
+text-align:center;
+transition:.25s;
+font-family:inherit;
+width:100%
+}
+.package:hover,.package.active{
+border-color:var(--cyan);
+background:#1769df35;
+box-shadow:0 0 18px #1769df33;
+transform:translateY(-2px)
+}
 .package strong{display:block;font-size:16px}
-.package small{display:block;color:#a9bfdc;margin-top:5px}
-.note{font-size:12px;color:#a9bfdc;line-height:1.6;margin-top:9px}
-.summary{border:1px solid #ffffff25;border-radius:14px;padding:20px;background:#071b35;margin:25px 0}
-.summary-row{display:flex;justify-content:space-between;gap:15px;padding:8px 0;color:#b8cbe3;font-size:13px}
-.summary-row.total{border-top:1px solid #ffffff25;margin-top:8px;padding-top:15px;color:white;font-weight:800;font-size:17px}
-.submit{width:100%;border:0;padding:17px;border-radius:11px;background:linear-gradient(100deg,#1769df,#8749f5);color:white;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 0 25px #1769df55;transition:.3s}
-.submit:hover{transform:translateY(-3px);box-shadow:0 0 35px #1769df88}
-.submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.message{display:none;margin-top:18px;padding:14px;border-radius:10px;font-size:13px;line-height:1.6}
+.package small{
+display:block;
+color:#a9bfdc;
+margin-top:5px
+}
+.note{
+font-size:12px;
+color:#a9bfdc;
+line-height:1.6;
+margin-top:9px
+}
+.summary{
+border:1px solid #ffffff25;
+border-radius:14px;
+padding:20px;
+background:#071b35;
+margin:25px 0
+}
+.summary-row{
+display:flex;
+justify-content:space-between;
+gap:15px;
+padding:8px 0;
+color:#b8cbe3;
+font-size:13px
+}
+.summary-row strong{text-align:right}
+.summary-row.total{
+border-top:1px solid #ffffff25;
+margin-top:8px;
+padding-top:15px;
+color:white;
+font-weight:800;
+font-size:17px
+}
+.submit{
+width:100%;
+border:0;
+padding:17px;
+border-radius:11px;
+background:linear-gradient(100deg,#1769df,#8749f5);
+color:white;
+font-family:inherit;
+font-size:15px;
+font-weight:800;
+cursor:pointer;
+box-shadow:0 0 25px #1769df55;
+transition:.3s
+}
+.submit:hover{
+transform:translateY(-3px);
+box-shadow:0 0 35px #1769df88
+}
+.message{
+display:none;
+margin-top:18px;
+padding:14px;
+border-radius:10px;
+font-size:13px;
+line-height:1.6
+}
 .message.show{display:block}
-.message.info{background:#1769df24;border:1px solid #1769df66;color:#b8d8ff}
-.message.error{background:#ff424224;border:1px solid #ff626266;color:#ffc1c1}
-footer{text-align:center;padding:25px;color:#8da5c4;border-top:1px solid #ffffff12;font-size:12px}
-@media(max-width:600px){.panel{padding:20px 15px}.package-grid{grid-template-columns:repeat(2,1fr)}.types{grid-template-columns:1fr}.hero{padding-top:45px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.message.info{
+background:#1769df24;
+border:1px solid #1769df66;
+color:#b8d8ff
+}
+.message.error{
+background:#ff424224;
+border:1px solid #ff626266;
+color:#ffc1c1
+}
+.message.success{
+background:#0bdb9c20;
+border:1px solid #0bdb9c66;
+color:#9fffdc
+}
+.loading{text-align:center;padding:20px;color:#a9bfdc}
+footer{
+text-align:center;
+padding:25px;
+color:#8da5c4;
+border-top:1px solid #ffffff12;
+font-size:12px
+}
+@media(max-width:600px){
+.panel{padding:20px 15px}
+.package-grid{grid-template-columns:repeat(2,1fr)}
+.types{grid-template-columns:1fr}
+.hero{padding-top:45px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+animation:none!important;
+transition:none!important
+}
+}
 </style>
 </head>
+
 <body>
-<div class="background"><div class="orb one"></div><div class="orb two"></div></div>
+
+<div class="background">
+<div class="orb one"></div>
+<div class="orb two"></div>
+</div>
 <div id="sparkles"></div>
 
 <header>
 <div class="container">
 <nav>
-<a href="index.html" class="brand">PIXEL DIGITAL SOLUTIONS<small>CONNECT • RECHARGE • GO</small></a>
+<a href="index.html" class="brand">
+PIXEL DIGITAL SOLUTIONS
+<small>CONNECT • RECHARGE • GO</small>
+</a>
 <a href="index.html" class="back">← Home</a>
 </nav>
 </div>
 </header>
 
 <main class="container">
+
 <div class="hero">
 <span class="tag">QUICK & CONVENIENT CONNECTIVITY</span>
 <h1>Choose Your <span class="gradient">Package.</span></h1>
@@ -83,46 +341,101 @@ footer{text-align:center;padding:25px;color:#8da5c4;border-top:1px solid #ffffff
 </div>
 
 <div class="panel">
+
 <h2>01. Select Your Network</h2>
+
 <div class="field networks">
-<button class="choice active" type="button" data-network="Safaricom"><span class="emoji">🟢</span>Safaricom</button>
-<button class="choice" type="button" data-network="Airtel"><span class="emoji">🔴</span>Airtel</button>
+<button class="choice active" type="button" data-network="SAFARICOM">
+<span class="emoji">🟢</span>Safaricom
+</button>
+
+<button class="choice" type="button" data-network="AIRTEL">
+<span class="emoji">🔴</span>Airtel
+</button>
 </div>
 
 <h2>02. Select Service</h2>
+
 <div class="field types">
-<button class="choice active" type="button" data-type="data"><span class="emoji">📶</span>Data Bundles</button>
-<button class="choice" type="button" data-type="minutes"><span class="emoji">☎️</span>Minutes</button>
-<button class="choice" type="button" data-type="airtime"><span class="emoji">📱</span>Airtime</button>
+<button class="choice active" type="button" data-type="DATA">
+<span class="emoji">📶</span>Data Bundles
+</button>
+
+<button class="choice" type="button" data-type="MINUTES">
+<span class="emoji">☎️</span>Minutes
+</button>
+
+<button class="choice" type="button" data-type="AIRTIME">
+<span class="emoji">📱</span>Airtime
+</button>
 </div>
 
 <h2>03. Select Package</h2>
+
 <div class="field">
-<div class="package-grid" id="packages"></div>
-<p class="note" id="packageNote">Package availability and prices will be loaded from the platform administrator.</p>
+<div class="package-grid" id="packages">
+<div class="loading">Loading packages...</div>
+</div>
+<p class="note" id="packageNote">
+Connecting to available packages...
+</p>
 </div>
 
 <h2>04. Recipient Details</h2>
+
 <div class="field">
 <label for="phone">Phone number receiving the service</label>
-<input id="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="e.g. 0712345678" autocomplete="tel">
+<input
+id="phone"
+type="tel"
+inputmode="numeric"
+maxlength="13"
+placeholder="e.g. 0712345678"
+autocomplete="tel">
 <p class="note">Enter a Kenyan Safaricom or Airtel number.</p>
 </div>
 
 <div class="summary">
 <h2>Order Summary</h2>
-<div class="summary-row"><span>Network</span><strong id="sumNetwork">Safaricom</strong></div>
-<div class="summary-row"><span>Service</span><strong id="sumType">Data Bundles</strong></div>
-<div class="summary-row"><span>Package</span><strong id="sumPackage">Not selected</strong></div>
-<div class="summary-row"><span>Recipient</span><strong id="sumPhone">Not entered</strong></div>
-<div class="summary-row total"><span>Total</span><strong id="sumPrice">KSh 0</strong></div>
+
+<div class="summary-row">
+<span>Network</span>
+<strong id="sumNetwork">Safaricom</strong>
 </div>
 
-<button class="submit" id="orderBtn" type="button">Continue to Payment →</button>
-<div class="message info show" id="message" role="status">
-  <strong>Demo mode:</strong> Package ordering and payment are not active yet. We will enable orders after administrator package setup, M-Pesa integration and supplier delivery testing.
+<div class="summary-row">
+<span>Service</span>
+<strong id="sumType">Data Bundles</strong>
 </div>
-<p class="note">Never share your M-Pesa PIN with anyone or enter it on this website.</p>
+
+<div class="summary-row">
+<span>Package</span>
+<strong id="sumPackage">Not selected</strong>
+</div>
+
+<div class="summary-row">
+<span>Recipient</span>
+<strong id="sumPhone">Not entered</strong>
+</div>
+
+<div class="summary-row total">
+<span>Total</span>
+<strong id="sumPrice">KSh 0</strong>
+</div>
+</div>
+
+<button class="submit" id="orderBtn" type="button">
+Continue to Payment →
+</button>
+
+<div class="message info show" id="message" role="status">
+Packages are available for selection. Payment and automatic delivery are not yet activated.
+</div>
+
+<p class="note">
+Never share your M-Pesa PIN with anyone or enter it on this website.
+</p>
+
 </div>
 </main>
 
@@ -133,78 +446,216 @@ Connect • Recharge • Go<br>
 </footer>
 
 <script>
-const state={network:"Safaricom",type:"data",package:null,phone:""};
+const API_URL =
+"https://pixel-digital-solutions.onrender.com/api";
 
-const packageGrid=document.getElementById("packages");
-const packageNote=document.getElementById("packageNote");
-const message=document.getElementById("message");
+const state = {
+network:"SAFARICOM",
+type:"DATA",
+package:null,
+phone:"",
+packages:[]
+};
 
-const labels={data:"Data Bundles",minutes:"Voice Minutes",airtime:"Airtime"};
+const packageGrid = document.getElementById("packages");
+const packageNote = document.getElementById("packageNote");
+const message = document.getElementById("message");
 
-function renderPackages(){
-  packageGrid.innerHTML="";
-  state.package=null;
-  updateSummary();
+const serviceLabels = {
+DATA:"Data Bundles",
+MINUTES:"Voice Minutes",
+AIRTIME:"Airtime"
+};
 
-  packageNote.textContent=
-    "No packages have been published yet. Available packages and prices will appear here after administrator setup.";
-
-  const empty=document.createElement("p");
-  empty.className="note";
-  empty.textContent="Packages coming soon.";
-  packageGrid.appendChild(empty);
+function showMessage(text,type="info"){
+message.className = "message show " + type;
+message.textContent = text;
 }
 
 function updateSummary(){
-  document.getElementById("sumNetwork").textContent=state.network;
-  document.getElementById("sumType").textContent=labels[state.type];
-  document.getElementById("sumPackage").textContent=state.package?state.package.name:"Not selected";
-  document.getElementById("sumPhone").textContent=state.phone||"Not entered";
-  document.getElementById("sumPrice").textContent=state.package?"KSh "+state.package.price:"KSh 0";
+document.getElementById("sumNetwork").textContent =
+state.network === "SAFARICOM" ? "Safaricom" : "Airtel";
+
+document.getElementById("sumType").textContent =
+serviceLabels[state.type];
+
+document.getElementById("sumPackage").textContent =
+state.package ? state.package.name : "Not selected";
+
+document.getElementById("sumPhone").textContent =
+state.phone || "Not entered";
+
+document.getElementById("sumPrice").textContent =
+state.package
+? "KSh " + Number(state.package.price).toFixed(2)
+: "KSh 0";
 }
 
-document.querySelectorAll("[data-network]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll("[data-network]").forEach(b=>b.classList.remove("active"));
-    button.classList.add("active");
-    state.network=button.dataset.network;
-    renderPackages();
-  });
-});
+function renderPackages(){
+packageGrid.innerHTML = "";
+state.package = null;
+updateSummary();
 
-document.querySelectorAll("[data-type]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll("[data-type]").forEach(b=>b.classList.remove("active"));
-    button.classList.add("active");
-    state.type=button.dataset.type;
-    renderPackages();
-  });
-});
-
-document.getElementById("phone").addEventListener("input",e=>{
-  state.phone=e.target.value.trim();
-  updateSummary();
-});
-
-document.getElementById("orderBtn").addEventListener("click",()=>{
-  message.className="message info show";
-  message.textContent=
-    "Ordering is currently in demo mode. We have not initiated a payment or created an order. Please wait until packages, M-Pesa and supplier delivery have been configured and tested.";
-});
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-for(let i=0;i<35;i++){
-  const s=document.createElement("div");
-  s.className="sparkle";
-  s.style.left=Math.random()*100+"%";
-  s.style.top=Math.random()*100+"%";
-  s.style.animationDelay=Math.random()*4+"s";
-  s.style.animationDuration=(2+Math.random()*4)+"s";
-  document.getElementById("sparkles").appendChild(s);
+if(state.type === "AIRTIME"){
+packageNote.textContent =
+"Airtime is not yet supported by the current backend.";
+packageGrid.textContent = "Airtime packages coming soon.";
+return;
 }
+
+const available = state.packages.filter(pkg =>
+String(pkg.network).toUpperCase() === state.network &&
+String(pkg.service_type).toUpperCase() === state.type &&
+pkg.is_active !== false
+);
+
+if(available.length === 0){
+packageNote.textContent =
+"No packages are currently available for this selection.";
+
+packageGrid.textContent = "No packages available.";
+return;
+}
+
+packageNote.textContent =
+available.length + " package(s) available. Select your preferred package.";
+
+available.forEach(pkg => {
+const button = document.createElement("button");
+button.type = "button";
+button.className = "package";
+
+const name = document.createElement("strong");
+name.textContent = pkg.name;
+
+const description = document.createElement("small");
+description.textContent = pkg.description || "Available package";
+
+const price = document.createElement("strong");
+price.textContent = "KSh " + Number(pkg.price).toFixed(2);
+price.style.marginTop = "10px";
+
+button.append(name,description,price);
+
+button.addEventListener("click",() => {
+document.querySelectorAll(".package").forEach(item =>
+item.classList.remove("active")
+);
+
+button.classList.add("active");
+state.package = pkg;
+updateSummary();
+});
+
+packageGrid.appendChild(button);
+});
+}
+
+async function loadPackages(){
+packageGrid.innerHTML =
+'<div class="loading">Loading available packages...</div>';
+
+packageNote.textContent = "Connecting to package server...";
+
+try{
+const response = await fetch(API_URL + "/packages",{
+method:"GET",
+headers:{"Accept":"application/json"},
+cache:"no-store"
+});
+
+if(!response.ok){
+throw new Error("Server returned HTTP " + response.status);
+}
+
+const result = await response.json();
+
+if(!result.success || !Array.isArray(result.packages)){
+throw new Error("Invalid package response.");
+}
+
+state.packages = result.packages;
+renderPackages();
+
+}catch(error){
+packageGrid.textContent = "Unable to load packages.";
+packageNote.textContent =
+"Please refresh the page or try again later.";
+
+showMessage(
+"Could not connect to the package server. " + error.message,
+"error"
+);
+}
+}
+
+document.querySelectorAll("[data-network]").forEach(button => {
+button.addEventListener("click",() => {
+document.querySelectorAll("[data-network]").forEach(item =>
+item.classList.remove("active")
+);
+
+button.classList.add("active");
+state.network = button.dataset.network;
 
 renderPackages();
+});
+});
+
+document.querySelectorAll("[data-type]").forEach(button => {
+button.addEventListener("click",() => {
+document.querySelectorAll("[data-type]").forEach(item =>
+item.classList.remove("active")
+);
+
+button.classList.add("active");
+state.type = button.dataset.type;
+
+renderPackages();
+});
+});
+
+document.getElementById("phone").addEventListener("input",event => {
+state.phone = event.target.value.trim();
+updateSummary();
+});
+
+document.getElementById("orderBtn").addEventListener("click",() => {
+if(!state.package){
+showMessage("Please select a package first.","error");
+return;
+}
+
+const phone = state.phone.replace(/\s+/g,"");
+
+if(!/^(?:\+254|254|0)(?:7|1)\d{8}$/.test(phone)){
+showMessage("Please enter a valid Kenyan mobile number.","error");
+return;
+}
+
+showMessage(
+"Your package has been selected successfully. M-Pesa payments and automatic delivery are not yet activated. No payment has been initiated.",
+"success"
+);
+});
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+for(let i=0;i<35;i++){
+const sparkle = document.createElement("div");
+sparkle.className = "sparkle";
+sparkle.style.left = Math.random()*100 + "%";
+sparkle.style.top = Math.random()*100 + "%";
+sparkle.style.animationDelay = Math.random()*4 + "s";
+sparkle.style.animationDuration = (2+Math.random()*4) + "s";
+
+document.getElementById("sparkles").appendChild(sparkle);
+}
+
+updateSummary();
+loadPackages();
 </script>
+
 </body>
 </html>
