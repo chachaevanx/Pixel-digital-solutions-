@@ -2,659 +2,488 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b35">
-<title>Buy Data & Airtime | PIXEL DIGITAL SOLUTIONS</title>
-
+<title>Buy Data & Minutes | PIXEL DIGITAL SOLUTIONS</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
---navy:#071b35;
---blue:#1769df;
---cyan:#35d5ff;
---purple:#9d65ff;
---green:#0bdb9c;
---white:#fff;
+:root {
+  --navy:#071b35;
+  --blue:#1769df;
+  --green:#0b9b72;
+  --light:#f3f7fc;
+  --muted:#718096;
+  --white:#fff;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box}
 body{
-font-family:'DM Sans',sans-serif;
-background:#06152c;
-color:white;
-min-height:100vh;
-overflow-x:hidden
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  background:var(--light);
+  color:var(--navy);
 }
-a{color:inherit;text-decoration:none}
-.background{
-position:fixed;
-inset:0;
-z-index:-2;
-background:
-radial-gradient(ellipse at 15% 15%,#18386c,transparent 45%),
-radial-gradient(ellipse at 90% 80%,#36165b,transparent 40%),
-#06152c;
-overflow:hidden
-}
-.orb{
-position:absolute;
-width:350px;
-height:350px;
-border-radius:50%;
-filter:blur(90px);
-opacity:.35;
-animation:float 12s infinite alternate
-}
-.orb.one{background:#1769df;left:-150px;top:5%}
-.orb.two{background:#853bff;right:-150px;top:40%}
-@keyframes float{
-to{transform:translate(100px,80px) scale(1.2)}
-}
-.sparkle{
-position:fixed;
-width:3px;
-height:3px;
-background:white;
-border-radius:50%;
-box-shadow:0 0 12px 3px #65bfff;
-animation:twinkle 3s infinite alternate;
-pointer-events:none;
-z-index:-1
-}
-@keyframes twinkle{
-to{opacity:1;transform:scale(1.8)}
-}
-.container{width:min(1050px,92%);margin:auto}
 header{
-background:#051329d9;
-backdrop-filter:blur(15px);
-border-bottom:1px solid #ffffff15;
-position:sticky;
-top:0;
-z-index:10
+  background:linear-gradient(120deg,#071b35,#103c70,#1769df);
+  color:white;
+  padding:20px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
 }
-nav{
-min-height:75px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px
+.logo{font-family:Outfit,sans-serif;font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{display:block;font-size:10px;letter-spacing:3px;color:#a9d0ff}
+header a{color:white;text-decoration:none;font-size:13px}
+.hero{
+  padding:55px 20px 70px;
+  text-align:center;
+  color:white;
+  background:linear-gradient(130deg,#071b35,#123d72,#1769df);
+  position:relative;
+  overflow:hidden;
 }
-.brand{
-font-family:'Outfit';
-font-size:19px;
-font-weight:800
+.hero:before,.hero:after{
+  content:"";position:absolute;border-radius:50%;
+  border:1px solid #ffffff25;width:280px;height:280px;
+  animation:float 8s ease-in-out infinite;
 }
-.brand small{
-display:block;
-color:var(--cyan);
-font-size:9px;
-letter-spacing:4px
+.hero:before{top:-180px;left:-80px}
+.hero:after{bottom:-220px;right:-70px;width:380px;height:380px}
+@keyframes float{50%{transform:translateY(25px) scale(1.08)}}
+.hero h1{
+  font-family:Outfit,sans-serif;
+  font-size:clamp(30px,6vw,48px);
+  margin:0 0 12px;
+  position:relative;
 }
-.back{
-border:1px solid #ffffff40;
-border-radius:30px;
-padding:10px 17px;
-font-size:13px
-}
-.hero{text-align:center;padding:60px 0 30px}
-.tag{
-display:inline-block;
-padding:8px 15px;
-border:1px solid #56b9ff55;
-background:#ffffff0c;
-color:#9edcff;
-border-radius:30px;
-font-size:11px;
-letter-spacing:2px;
-font-weight:800
-}
-h1{
-font-family:'Outfit';
-font-size:clamp(34px,6vw,55px);
-margin:18px 0 10px
-}
-.gradient{
-background:linear-gradient(90deg,#5edcff,#a084ff,#e5a6ff);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent
-}
-.hero p{color:#b8cbe3;font-size:14px}
+.hero p{color:#d8e8ff;max-width:550px;margin:auto;line-height:1.7;position:relative}
+.container{max-width:950px;margin:-25px auto 60px;padding:0 15px;position:relative}
 .panel{
-max-width:760px;
-margin:30px auto 80px;
-padding:30px;
-border-radius:22px;
-border:1px solid #ffffff25;
-background:linear-gradient(145deg,#ffffff13,#ffffff06);
-backdrop-filter:blur(16px);
-box-shadow:0 20px 65px #0005
+  background:white;border-radius:20px;padding:24px;
+  box-shadow:0 12px 40px #102e5012;margin-bottom:20px;
 }
-.panel h2{
-font-family:'Outfit';
-font-size:22px;
-margin-bottom:20px
-}
-.field{margin-bottom:22px}
-label{
-display:block;
-font-size:13px;
-font-weight:700;
-margin-bottom:9px;
-color:#dceaff
-}
-.networks,.types{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px
-}
-.types{grid-template-columns:repeat(3,1fr)}
+.section-title{font-family:Outfit,sans-serif;font-size:19px;font-weight:700;margin:0 0 16px}
+.networks,.types{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .choice{
-border:1px solid #ffffff30;
-background:#ffffff09;
-color:white;
-border-radius:12px;
-padding:16px 10px;
-text-align:center;
-cursor:pointer;
-transition:.25s;
-font-family:inherit;
-font-weight:700
+  border:2px solid #e4eaf2;border-radius:13px;padding:16px;
+  text-align:center;cursor:pointer;background:white;font-weight:700;
+  transition:.2s;
 }
-.choice:hover,.choice.active{
-border-color:var(--cyan);
-background:#1769df35;
-box-shadow:0 0 20px #1769df35;
-transform:translateY(-2px)
-}
-.choice .emoji{
-display:block;
-font-size:24px;
-margin-bottom:7px
-}
-input,select{
-width:100%;
-padding:15px;
-border-radius:10px;
-border:1px solid #ffffff35;
-background:#071b35;
-color:white;
-font-family:inherit;
-font-size:15px;
-outline:none
-}
-input:focus,select:focus{
-border-color:var(--cyan);
-box-shadow:0 0 15px #1769df44
-}
-.package-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px
-}
+.choice.active{border-color:var(--blue);background:#edf5ff;color:var(--blue)}
+.choice:disabled{opacity:.4;cursor:not-allowed}
+.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .package{
-padding:17px 10px;
-border:1px solid #ffffff25;
-background:#ffffff08;
-color:white;
-border-radius:12px;
-cursor:pointer;
-text-align:center;
-transition:.25s;
-font-family:inherit;
-width:100%
+  border:2px solid #e4eaf2;border-radius:14px;padding:16px;
+  cursor:pointer;transition:.2s;background:white;
 }
-.package:hover,.package.active{
-border-color:var(--cyan);
-background:#1769df35;
-box-shadow:0 0 18px #1769df33;
-transform:translateY(-2px)
+.package:hover{transform:translateY(-3px);border-color:#91baff}
+.package.active{border-color:var(--blue);background:#edf5ff}
+.package strong{display:block;font-size:16px;margin-bottom:6px}
+.package small{color:var(--muted)}
+.price{font-size:19px;font-weight:800;color:var(--green);margin-top:10px}
+input{
+  width:100%;padding:16px;border:1.5px solid #dce4ee;
+  border-radius:12px;font:inherit;font-size:16px;outline:none;
 }
-.package strong{display:block;font-size:16px}
-.package small{
-display:block;
-color:#a9bfdc;
-margin-top:5px
-}
-.note{
-font-size:12px;
-color:#a9bfdc;
-line-height:1.6;
-margin-top:9px
-}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769df15}
 .summary{
-border:1px solid #ffffff25;
-border-radius:14px;
-padding:20px;
-background:#071b35;
-margin:25px 0
+  background:#f3f7fc;border-radius:14px;padding:18px;
+  line-height:2;font-size:14px;
 }
-.summary-row{
-display:flex;
-justify-content:space-between;
-gap:15px;
-padding:8px 0;
-color:#b8cbe3;
-font-size:13px
+.summary div{display:flex;justify-content:space-between;gap:10px}
+.total{font-size:19px;font-weight:800;color:var(--green)}
+button.pay{
+  width:100%;border:0;border-radius:13px;padding:17px;
+  background:linear-gradient(110deg,#0b9b72,#087d61);
+  color:white;font:700 17px 'DM Sans',sans-serif;
+  cursor:pointer;margin-top:18px;transition:.2s;
 }
-.summary-row strong{text-align:right}
-.summary-row.total{
-border-top:1px solid #ffffff25;
-margin-top:8px;
-padding-top:15px;
-color:white;
-font-weight:800;
-font-size:17px
-}
-.submit{
-width:100%;
-border:0;
-padding:17px;
-border-radius:11px;
-background:linear-gradient(100deg,#1769df,#8749f5);
-color:white;
-font-family:inherit;
-font-size:15px;
-font-weight:800;
-cursor:pointer;
-box-shadow:0 0 25px #1769df55;
-transition:.3s
-}
-.submit:hover{
-transform:translateY(-3px);
-box-shadow:0 0 35px #1769df88
-}
+button.pay:disabled{opacity:.55;cursor:not-allowed}
 .message{
-display:none;
-margin-top:18px;
-padding:14px;
-border-radius:10px;
-font-size:13px;
-line-height:1.6
+  display:none;padding:15px;border-radius:12px;margin-top:15px;
+  line-height:1.6;font-size:14px;overflow-wrap:anywhere;
 }
-.message.show{display:block}
-.message.info{
-background:#1769df24;
-border:1px solid #1769df66;
-color:#b8d8ff
+.info{display:block;background:#edf5ff;color:#1453a0}
+.success{display:block;background:#e7f8ef;color:#087247}
+.error{display:block;background:#fff0f0;color:#b42318}
+.warning{display:block;background:#fff7e6;color:#8a5700}
+footer{text-align:center;padding:30px 15px;color:#718096;font-size:13px}
+footer a{color:var(--blue);text-decoration:none}
+.spinner{
+  display:inline-block;width:14px;height:14px;border:2px solid #ffffff70;
+  border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;
+  vertical-align:middle;margin-right:8px
 }
-.message.error{
-background:#ff424224;
-border:1px solid #ff626266;
-color:#ffc1c1
-}
-.message.success{
-background:#0bdb9c20;
-border:1px solid #0bdb9c66;
-color:#9fffdc
-}
-.loading{text-align:center;padding:20px;color:#a9bfdc}
-footer{
-text-align:center;
-padding:25px;
-color:#8da5c4;
-border-top:1px solid #ffffff12;
-font-size:12px
-}
-@media(max-width:600px){
-.panel{padding:20px 15px}
-.package-grid{grid-template-columns:repeat(2,1fr)}
-.types{grid-template-columns:1fr}
-.hero{padding-top:45px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation:none!important;
-transition:none!important
-}
-}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:500px){.panel{padding:18px}.hero{padding:45px 15px 60px}}
 </style>
 </head>
 
 <body>
 
-<div class="background">
-<div class="orb one"></div>
-<div class="orb two"></div>
-</div>
-<div id="sparkles"></div>
-
 <header>
-<div class="container">
-<nav>
-<a href="index.html" class="brand">
-PIXEL DIGITAL SOLUTIONS
-<small>CONNECT • RECHARGE • GO</small>
-</a>
-<a href="index.html" class="back">← Home</a>
-</nav>
-</div>
+  <div class="logo">PIXEL DIGITAL SOLUTIONS<span>TECHNOLOGY MADE SIMPLE</span></div>
+  <a href="index.html">← Back to Home</a>
 </header>
+
+<section class="hero">
+  <h1>Buy Data & Minutes</h1>
+  <p>Choose your network, select a package and pay securely using M-Pesa.</p>
+</section>
 
 <main class="container">
 
-<div class="hero">
-<span class="tag">QUICK & CONVENIENT CONNECTIVITY</span>
-<h1>Choose Your <span class="gradient">Package.</span></h1>
-<p>Select your network, service and preferred package below.</p>
-</div>
+  <section class="panel">
+    <h2 class="section-title">1. Select Network</h2>
+    <div class="networks">
+      <button class="choice active" id="safaricomBtn" type="button" onclick="selectNetwork('SAFARICOM')">🟢 Safaricom</button>
+      <button class="choice" id="airtelBtn" type="button" onclick="selectNetwork('AIRTEL')">🔴 Airtel</button>
+    </div>
+  </section>
 
-<div class="panel">
+  <section class="panel">
+    <h2 class="section-title">2. Select Service</h2>
+    <div class="types">
+      <button class="choice active" id="dataBtn" type="button" onclick="selectType('DATA')">📶 Data</button>
+      <button class="choice" id="minutesBtn" type="button" onclick="selectType('MINUTES')">📞 Minutes</button>
+    </div>
+    <p style="font-size:12px;color:#718096;margin-bottom:0">Airtime purchases are coming soon.</p>
+  </section>
 
-<h2>01. Select Your Network</h2>
+  <section class="panel">
+    <h2 class="section-title">3. Choose Package</h2>
+    <div id="packages" class="packages">
+      Loading available packages...
+    </div>
+    <div id="packageMessage" class="message"></div>
+  </section>
 
-<div class="field networks">
-<button class="choice active" type="button" data-network="SAFARICOM">
-<span class="emoji">🟢</span>Safaricom
-</button>
+  <section class="panel">
+    <h2 class="section-title">4. Recipient Phone Number</h2>
+    <input id="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="e.g. 0712345678">
+    <p style="font-size:12px;color:#718096">Enter the Kenyan phone number that should receive the package.</p>
+  </section>
 
-<button class="choice" type="button" data-network="AIRTEL">
-<span class="emoji">🔴</span>Airtel
-</button>
-</div>
+  <section class="panel">
+    <h2 class="section-title">5. Order Summary</h2>
+    <div class="summary">
+      <div><span>Network</span><strong id="sumNetwork">Safaricom</strong></div>
+      <div><span>Service</span><strong id="sumType">Data</strong></div>
+      <div><span>Package</span><strong id="sumPackage">Not selected</strong></div>
+      <div><span>Recipient</span><strong id="sumPhone">Not entered</strong></div>
+      <div style="border-top:1px solid #dce4ee;margin-top:8px;padding-top:8px">
+        <span>Total amount</span><strong class="total" id="sumPrice">KSh 0</strong>
+      </div>
+    </div>
 
-<h2>02. Select Service</h2>
+    <button class="pay" id="payBtn" type="button" onclick="startPayment()">Continue to M-Pesa</button>
+    <div id="paymentMessage" class="message" role="status" aria-live="polite"></div>
+  </section>
 
-<div class="field types">
-<button class="choice active" type="button" data-type="DATA">
-<span class="emoji">📶</span>Data Bundles
-</button>
-
-<button class="choice" type="button" data-type="MINUTES">
-<span class="emoji">☎️</span>Minutes
-</button>
-
-<button class="choice" type="button" data-type="AIRTIME">
-<span class="emoji">📱</span>Airtime
-</button>
-</div>
-
-<h2>03. Select Package</h2>
-
-<div class="field">
-<div class="package-grid" id="packages">
-<div class="loading">Loading packages...</div>
-</div>
-<p class="note" id="packageNote">
-Connecting to available packages...
-</p>
-</div>
-
-<h2>04. Recipient Details</h2>
-
-<div class="field">
-<label for="phone">Phone number receiving the service</label>
-<input
-id="phone"
-type="tel"
-inputmode="numeric"
-maxlength="13"
-placeholder="e.g. 0712345678"
-autocomplete="tel">
-<p class="note">Enter a Kenyan Safaricom or Airtel number.</p>
-</div>
-
-<div class="summary">
-<h2>Order Summary</h2>
-
-<div class="summary-row">
-<span>Network</span>
-<strong id="sumNetwork">Safaricom</strong>
-</div>
-
-<div class="summary-row">
-<span>Service</span>
-<strong id="sumType">Data Bundles</strong>
-</div>
-
-<div class="summary-row">
-<span>Package</span>
-<strong id="sumPackage">Not selected</strong>
-</div>
-
-<div class="summary-row">
-<span>Recipient</span>
-<strong id="sumPhone">Not entered</strong>
-</div>
-
-<div class="summary-row total">
-<span>Total</span>
-<strong id="sumPrice">KSh 0</strong>
-</div>
-</div>
-
-<button class="submit" id="orderBtn" type="button">
-Continue to Payment →
-</button>
-
-<div class="message info show" id="message" role="status">
-Packages are available for selection. Payment and automatic delivery are not yet activated.
-</div>
-
-<p class="note">
-Never share your M-Pesa PIN with anyone or enter it on this website.
-</p>
-
-</div>
 </main>
 
 <footer>
-<strong>PIXEL DIGITAL SOLUTIONS</strong><br>
-Connect • Recharge • Go<br>
-© <span id="year"></span> All rights reserved. Kenya.
+  <p>© 2026 PIXEL DIGITAL SOLUTIONS. All rights reserved.</p>
+  <p>Need help? <a href="https://wa.me/254799446312">Contact us on WhatsApp</a></p>
+  <p>Payments are processed through Safaricom M-Pesa.</p>
 </footer>
 
 <script>
-const API_URL =
-"https://pixel-digital-solutions.onrender.com/api";
+const API = "https://pixel-digital-solutions.onrender.com/api";
 
-const state = {
-network:"SAFARICOM",
-type:"DATA",
-package:null,
-phone:"",
-packages:[]
-};
+let network = "SAFARICOM";
+let serviceType = "DATA";
+let packages = [];
+let selectedPackage = null;
+let paymentInProgress = false;
+let statusTimer = null;
 
-const packageGrid = document.getElementById("packages");
-const packageNote = document.getElementById("packageNote");
-const message = document.getElementById("message");
+const packageContainer = document.getElementById("packages");
+const paymentMessage = document.getElementById("paymentMessage");
+const payBtn = document.getElementById("payBtn");
 
-const serviceLabels = {
-DATA:"Data Bundles",
-MINUTES:"Voice Minutes",
-AIRTIME:"Airtime"
-};
-
-function showMessage(text,type="info"){
-message.className = "message show " + type;
-message.textContent = text;
+function showMessage(element, text, type) {
+  element.className = "message " + type;
+  element.textContent = text;
 }
 
-function updateSummary(){
-document.getElementById("sumNetwork").textContent =
-state.network === "SAFARICOM" ? "Safaricom" : "Airtel";
-
-document.getElementById("sumType").textContent =
-serviceLabels[state.type];
-
-document.getElementById("sumPackage").textContent =
-state.package ? state.package.name : "Not selected";
-
-document.getElementById("sumPhone").textContent =
-state.phone || "Not entered";
-
-document.getElementById("sumPrice").textContent =
-state.package
-? "KSh " + Number(state.package.price).toFixed(2)
-: "KSh 0";
+function clearMessage(element) {
+  element.className = "message";
+  element.textContent = "";
 }
 
-function renderPackages(){
-packageGrid.innerHTML = "";
-state.package = null;
-updateSummary();
+function selectNetwork(value) {
+  network = value;
+  selectedPackage = null;
 
-if(state.type === "AIRTIME"){
-packageNote.textContent =
-"Airtime is not yet supported by the current backend.";
-packageGrid.textContent = "Airtime packages coming soon.";
-return;
+  document.getElementById("safaricomBtn").classList.toggle("active", value === "SAFARICOM");
+  document.getElementById("airtelBtn").classList.toggle("active", value === "AIRTEL");
+
+  updateSummary();
+  renderPackages();
 }
 
-const available = state.packages.filter(pkg =>
-String(pkg.network).toUpperCase() === state.network &&
-String(pkg.service_type).toUpperCase() === state.type &&
-pkg.is_active !== false
-);
+function selectType(value) {
+  serviceType = value;
+  selectedPackage = null;
 
-if(available.length === 0){
-packageNote.textContent =
-"No packages are currently available for this selection.";
+  document.getElementById("dataBtn").classList.toggle("active", value === "DATA");
+  document.getElementById("minutesBtn").classList.toggle("active", value === "MINUTES");
 
-packageGrid.textContent = "No packages available.";
-return;
+  updateSummary();
+  renderPackages();
 }
 
-packageNote.textContent =
-available.length + " package(s) available. Select your preferred package.";
+async function loadPackages() {
+  packageContainer.textContent = "Loading available packages...";
 
-available.forEach(pkg => {
-const button = document.createElement("button");
-button.type = "button";
-button.className = "package";
+  try {
+    const response = await fetch(API + "/packages");
+    if (!response.ok) throw new Error("Could not load packages.");
 
-const name = document.createElement("strong");
-name.textContent = pkg.name;
+    const result = await response.json();
+    if (!result.success || !Array.isArray(result.packages)) {
+      throw new Error("Invalid package response.");
+    }
 
-const description = document.createElement("small");
-description.textContent = pkg.description || "Available package";
-
-const price = document.createElement("strong");
-price.textContent = "KSh " + Number(pkg.price).toFixed(2);
-price.style.marginTop = "10px";
-
-button.append(name,description,price);
-
-button.addEventListener("click",() => {
-document.querySelectorAll(".package").forEach(item =>
-item.classList.remove("active")
-);
-
-button.classList.add("active");
-state.package = pkg;
-updateSummary();
-});
-
-packageGrid.appendChild(button);
-});
+    packages = result.packages;
+    renderPackages();
+  } catch (error) {
+    packageContainer.textContent = "Unable to load packages. Please refresh the page.";
+    showMessage(document.getElementById("packageMessage"), error.message, "error");
+  }
 }
 
-async function loadPackages(){
-packageGrid.innerHTML =
-'<div class="loading">Loading available packages...</div>';
+function renderPackages() {
+  const filtered = packages.filter(item =>
+    item.network === network &&
+    item.service_type === serviceType
+  );
 
-packageNote.textContent = "Connecting to package server...";
+  packageContainer.innerHTML = "";
 
-try{
-const response = await fetch(API_URL + "/packages",{
-method:"GET",
-headers:{"Accept":"application/json"},
-cache:"no-store"
-});
+  if (!filtered.length) {
+    packageContainer.textContent = "No packages are currently available for this selection.";
+    return;
+  }
 
-if(!response.ok){
-throw new Error("Server returned HTTP " + response.status);
+  filtered.forEach(item => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "package" + (
+      selectedPackage && String(selectedPackage.id) === String(item.id)
+        ? " active" : ""
+    );
+
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+
+    const description = document.createElement("small");
+    description.textContent = item.description || item.service_type;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = "KSh " + Number(item.price).toLocaleString("en-KE");
+
+    card.append(name, description, price);
+
+    card.addEventListener("click", () => {
+      selectedPackage = item;
+      renderPackages();
+      updateSummary();
+      clearMessage(paymentMessage);
+    });
+
+    packageContainer.appendChild(card);
+  });
 }
 
-const result = await response.json();
+function updateSummary() {
+  document.getElementById("sumNetwork").textContent =
+    network === "SAFARICOM" ? "Safaricom" : "Airtel";
 
-if(!result.success || !Array.isArray(result.packages)){
-throw new Error("Invalid package response.");
+  document.getElementById("sumType").textContent =
+    serviceType === "DATA" ? "Data" : "Minutes";
+
+  document.getElementById("sumPackage").textContent =
+    selectedPackage ? selectedPackage.name : "Not selected";
+
+  document.getElementById("sumPrice").textContent =
+    selectedPackage
+      ? "KSh " + Number(selectedPackage.price).toLocaleString("en-KE")
+      : "KSh 0";
+
+  document.getElementById("sumPhone").textContent =
+    document.getElementById("phone").value || "Not entered";
 }
 
-state.packages = result.packages;
-renderPackages();
+document.getElementById("phone").addEventListener("input", updateSummary);
 
-}catch(error){
-packageGrid.textContent = "Unable to load packages.";
-packageNote.textContent =
-"Please refresh the page or try again later.";
+function normalizePhone(value) {
+  let phone = value.replace(/\D/g, "");
 
-showMessage(
-"Could not connect to the package server. " + error.message,
-"error"
-);
-}
-}
+  if (phone.startsWith("0")) phone = "254" + phone.slice(1);
+  else if (phone.startsWith("7") || phone.startsWith("1")) phone = "254" + phone;
 
-document.querySelectorAll("[data-network]").forEach(button => {
-button.addEventListener("click",() => {
-document.querySelectorAll("[data-network]").forEach(item =>
-item.classList.remove("active")
-);
+  if (!/^254[17]\d{8}$/.test(phone)) {
+    throw new Error("Enter a valid Kenyan phone number, for example 0712345678.");
+  }
 
-button.classList.add("active");
-state.network = button.dataset.network;
-
-renderPackages();
-});
-});
-
-document.querySelectorAll("[data-type]").forEach(button => {
-button.addEventListener("click",() => {
-document.querySelectorAll("[data-type]").forEach(item =>
-item.classList.remove("active")
-);
-
-button.classList.add("active");
-state.type = button.dataset.type;
-
-renderPackages();
-});
-});
-
-document.getElementById("phone").addEventListener("input",event => {
-state.phone = event.target.value.trim();
-updateSummary();
-});
-
-document.getElementById("orderBtn").addEventListener("click",() => {
-if(!state.package){
-showMessage("Please select a package first.","error");
-return;
+  return phone;
 }
 
-const phone = state.phone.replace(/\s+/g,"");
+async function startPayment() {
+  if (paymentInProgress) return;
 
-if(!/^(?:\+254|254|0)(?:7|1)\d{8}$/.test(phone)){
-showMessage("Please enter a valid Kenyan mobile number.","error");
-return;
+  clearMessage(paymentMessage);
+
+  if (!selectedPackage) {
+    showMessage(paymentMessage, "Please select a package first.", "error");
+    return;
+  }
+
+  let phone;
+  try {
+    phone = normalizePhone(document.getElementById("phone").value.trim());
+  } catch (error) {
+    showMessage(paymentMessage, error.message, "error");
+    return;
+  }
+
+  paymentInProgress = true;
+  payBtn.disabled = true;
+  payBtn.innerHTML = '<span class="spinner"></span>Sending payment request...';
+
+  try {
+    const response = await fetch(API + "/mpesa/stkpush", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        packageId: Number(selectedPackage.id),
+        phone: phone
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Could not initiate M-Pesa payment.");
+    }
+
+    const reference = result.reference;
+
+    if (!reference) {
+      throw new Error("Payment request response did not include an order reference.");
+    }
+
+    showMessage(
+      paymentMessage,
+      "M-Pesa request sent. Check your phone and enter your M-Pesa PIN in the official Safaricom prompt. Your order reference is " + reference + ". We are checking payment status.",
+      "info"
+    );
+
+    payBtn.textContent = "Payment request sent";
+
+    checkPaymentStatus(reference);
+
+  } catch (error) {
+    showMessage(paymentMessage, error.message, "error");
+    paymentInProgress = false;
+    payBtn.disabled = false;
+    payBtn.textContent = "Try M-Pesa Again";
+  }
 }
 
-showMessage(
-"Your package has been selected successfully. M-Pesa payments and automatic delivery are not yet activated. No payment has been initiated.",
-"success"
-);
-});
+async function checkPaymentStatus(reference) {
+  let attempts = 0;
+  const maxAttempts = 30;
 
-document.getElementById("year").textContent =
-new Date().getFullYear();
+  if (statusTimer) clearInterval(statusTimer);
 
-for(let i=0;i<35;i++){
-const sparkle = document.createElement("div");
-sparkle.className = "sparkle";
-sparkle.style.left = Math.random()*100 + "%";
-sparkle.style.top = Math.random()*100 + "%";
-sparkle.style.animationDelay = Math.random()*4 + "s";
-sparkle.style.animationDuration = (2+Math.random()*4) + "s";
+  async function check() {
+    attempts++;
 
-document.getElementById("sparkles").appendChild(sparkle);
+    try {
+      const response = await fetch(
+        API + "/mpesa/status/" + encodeURIComponent(reference),
+        {cache:"no-store"}
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to check payment status.");
+      }
+
+      const order = result.order;
+
+      if (order.paymentStatus === "PAID") {
+        clearInterval(statusTimer);
+        paymentInProgress = false;
+
+        showMessage(
+          paymentMessage,
+          "Payment confirmed successfully! Reference: " + reference +
+          ". Delivery status: " + order.deliveryStatus +
+          ". Your package will only be marked delivered after supplier fulfilment is connected and confirmed.",
+          "success"
+        );
+
+        payBtn.disabled = false;
+        payBtn.textContent = "Start Another Purchase";
+        return;
+      }
+
+      if (order.paymentStatus === "FAILED") {
+        clearInterval(statusTimer);
+        paymentInProgress = false;
+
+        showMessage(
+          paymentMessage,
+          "Payment was not completed. Reference: " + reference +
+          ". Please check your M-Pesa message before attempting another payment.",
+          "error"
+        );
+
+        payBtn.disabled = false;
+        payBtn.textContent = "Try Again";
+        return;
+      }
+
+      showMessage(
+        paymentMessage,
+        "Payment is still pending. Reference: " + reference +
+        ". Please wait for confirmation. Do not pay again while this order is pending.",
+        "info"
+      );
+
+      if (attempts >= maxAttempts) {
+        clearInterval(statusTimer);
+        paymentInProgress = false;
+        payBtn.disabled = false;
+        payBtn.textContent = "Check or Retry Later";
+
+        showMessage(
+          paymentMessage,
+          "We have not received final confirmation yet. Keep your order reference: " +
+          reference + ". Check your M-Pesa messages and contact support before trying another payment.",
+          "warning"
+        );
+      }
+
+    } catch (error) {
+      showMessage(paymentMessage, error.message, "warning");
+    }
+  }
+
+  await check();
+  statusTimer = setInterval(check, 10000);
 }
 
-updateSummary();
 loadPackages();
+updateSummary();
 </script>
 
 </body>
