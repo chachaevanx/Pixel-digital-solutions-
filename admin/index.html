@@ -2,556 +2,597 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b35">
-<title>Admin Dashboard | PIXEL DIGITAL SOLUTIONS</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>PIXEL DIGITAL SOLUTIONS | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --navy:#071b35;
   --blue:#1769df;
-  --cyan:#35d5ff;
-  --purple:#965cff;
-  --green:#0bdb9c;
-  --bg:#07152a;
-  --panel:#102542;
-  --muted:#a9bdd6;
+  --green:#0b9b72;
+  --panel:rgba(15,35,66,.88);
+  --line:rgba(255,255,255,.12);
+  --muted:#a9bad2;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--bg);
-  color:white;
+* {box-sizing:border-box}
+body {
+  margin:0;
   min-height:100vh;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-.background{
-  position:fixed;inset:0;z-index:-1;
+  color:white;
+  font-family:'DM Sans',sans-serif;
   background:
-    radial-gradient(circle at 10% 10%,#17417b66,transparent 35%),
-    radial-gradient(circle at 90% 80%,#652d9950,transparent 35%),
-    var(--bg);
+    radial-gradient(circle at 10% 15%,#153d75 0,transparent 35%),
+    radial-gradient(circle at 90% 80%,#18265b 0,transparent 35%),
+    linear-gradient(135deg,#040d1d,#071b35,#10163b);
 }
-.glow{
-  position:fixed;width:280px;height:280px;
-  background:#1769df;filter:blur(130px);
-  opacity:.15;top:20%;right:5%;z-index:-1;
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+.glow {
+  position:fixed;
+  width:220px;height:220px;
+  border-radius:50%;
+  background:#1769df;
+  filter:blur(110px);
+  opacity:.18;
+  pointer-events:none;
 }
-.brand{
-  font-family:'Outfit',sans-serif;
-  font-size:21px;font-weight:800;
+.glow.one {top:5%;right:5%}
+.glow.two {bottom:5%;left:5%;background:#0b9b72}
+.hidden {display:none!important}
+.login-wrap {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
 }
-.brand span{
-  display:block;font-size:10px;
-  color:var(--cyan);letter-spacing:3px;
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 20px 70px #0006;
+  backdrop-filter:blur(18px);
 }
-.login-screen{
-  min-height:100vh;display:grid;
-  place-items:center;padding:20px;
+.login-box {width:100%;max-width:430px;padding:32px}
+.logo {
+  font-family:Outfit,sans-serif;
+  font-weight:800;
+  letter-spacing:2px;
+  font-size:24px;
+  background:linear-gradient(90deg,#fff,#69b6ff,#8af0c4);
+  -webkit-background-clip:text;
+  color:transparent;
 }
-.login-card{
-  width:min(430px,100%);
-  padding:35px;
-  border-radius:20px;
-  background:linear-gradient(145deg,#ffffff15,#ffffff07);
-  border:1px solid #ffffff25;
-  box-shadow:0 25px 70px #0007;
-  backdrop-filter:blur(15px);
+.subtitle {color:var(--muted);font-size:13px}
+h1,h2,h3 {font-family:Outfit,sans-serif}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  color:white;
+  background:#07182e;
+  border:1px solid var(--line);
+  border-radius:11px;
+  outline:none;
+  margin-top:7px;
 }
-.login-card .brand{text-align:center;margin-bottom:28px}
-.login-card h1{
-  font-family:'Outfit',sans-serif;
-  font-size:27px;text-align:center;margin-bottom:8px;
+input:focus,select:focus,textarea:focus {
+  border-color:#4c9dff;
+  box-shadow:0 0 0 3px #1769df30;
 }
-.subtitle{
-  text-align:center;color:var(--muted);
-  font-size:13px;margin-bottom:28px;
+select option {background:#07182e}
+textarea {min-height:75px;resize:vertical}
+.field {margin:16px 0}
+label {font-size:13px;color:#c9d7e9;font-weight:600}
+.btn {
+  border:0;border-radius:11px;padding:13px 17px;
+  color:white;font-weight:700;
+  background:linear-gradient(110deg,#1769df,#674cf2);
+  box-shadow:0 7px 24px #1769df38;
 }
-label{
-  display:block;font-size:13px;
-  font-weight:700;margin-bottom:8px;
+.btn:hover {filter:brightness(1.12)}
+.btn:disabled {opacity:.5;cursor:not-allowed}
+.btn-green {background:linear-gradient(110deg,#087b61,#0bba85)}
+.btn-muted {background:#273c5a;box-shadow:none}
+.btn-danger {background:#9f3448;box-shadow:none}
+.full {width:100%}
+.message {
+  padding:12px;border-radius:10px;
+  font-size:13px;margin-top:14px;display:none;
+  overflow-wrap:anywhere;
 }
-.field{margin-bottom:19px}
-input{
-  width:100%;padding:14px;
-  border:1px solid #ffffff30;
-  border-radius:10px;background:#071b35;
-  color:white;outline:none;
-}
-input:focus{border-color:var(--cyan);box-shadow:0 0 12px #1769df55}
-.primary{
-  border:0;border-radius:10px;
-  padding:14px 18px;
-  background:linear-gradient(100deg,var(--blue),var(--purple));
-  color:white;font-weight:800;
-  box-shadow:0 0 20px #1769df44;
-}
-.login-card .primary{width:100%}
-.primary:disabled{opacity:.6;cursor:wait}
-.message{
-  display:none;padding:12px;
-  border-radius:9px;margin-top:16px;
-  font-size:13px;line-height:1.5;
-}
-.message.show{display:block}
-.message.error{background:#ff424222;color:#ffc1c1;border:1px solid #ff626266}
-.message.success{background:#0bdb9c22;color:#a6ffdf;border:1px solid #0bdb9c66}
-.security-note{
-  text-align:center;color:#8fa7c4;
-  font-size:11px;margin-top:22px;line-height:1.6;
-}
-
-/* Dashboard */
-.dashboard{min-height:100vh}
-.topbar{
-  height:76px;display:flex;align-items:center;
-  justify-content:space-between;padding:0 25px;
-  background:#071b35dd;
-  border-bottom:1px solid #ffffff15;
-  position:sticky;top:0;z-index:5;
-  backdrop-filter:blur(15px);
-}
-.top-actions{display:flex;align-items:center;gap:12px}
-.admin-label{font-size:12px;color:var(--muted)}
-.logout{
-  border:1px solid #ffffff35;
-  background:#ffffff0a;color:white;
-  padding:10px 15px;border-radius:8px;
-}
-.layout{display:flex;min-height:calc(100vh - 76px)}
-.sidebar{
-  width:235px;flex-shrink:0;
-  padding:25px 15px;
-  border-right:1px solid #ffffff13;
-  background:#091a31;
-}
-.side-title{
-  font-size:10px;letter-spacing:2px;
-  color:#829bb9;padding:8px 12px 15px;
-}
-.nav-button{
-  width:100%;display:flex;align-items:center;
-  gap:12px;text-align:left;
-  padding:13px 12px;margin-bottom:5px;
-  border:1px solid transparent;border-radius:9px;
-  color:#c2d3e9;background:transparent;
-  font-size:13px;font-weight:600;
-}
-.nav-button:hover,.nav-button.active{
-  color:white;background:#1769df33;
-  border-color:#3989ff55;
-}
-.nav-button span{font-size:17px}
-.main{padding:30px;flex:1;min-width:0}
-.welcome{
+.message.error {display:block;background:#642b3a}
+.message.success {display:block;background:#075a49}
+header {
   display:flex;justify-content:space-between;
-  align-items:center;gap:15px;margin-bottom:28px;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  padding:17px 5%;border-bottom:1px solid var(--line);
+  background:#071b35b8;backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:5;
 }
-.welcome h1{
-  font-family:'Outfit',sans-serif;
-  font-size:29px;margin-bottom:5px;
+.header-right {display:flex;align-items:center;gap:10px}
+main {width:min(1100px,92%);margin:28px auto 60px}
+.welcome {margin-bottom:22px}
+.welcome p {color:var(--muted);margin-top:-8px}
+.stats {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin-bottom:22px;
 }
-.welcome p{color:var(--muted);font-size:13px}
-.status{
-  padding:8px 12px;border-radius:30px;
-  color:#a6ffdf;background:#0bdb9c18;
-  border:1px solid #0bdb9c55;font-size:11px;
+.stat {padding:20px}
+.stat small {color:var(--muted)}
+.stat strong {display:block;font-size:25px;margin-top:8px}
+.section {padding:22px;margin-bottom:20px}
+.section-head {
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:16px;margin-bottom:28px;
+.form-grid {
+  display:grid;grid-template-columns:1fr 1fr;gap:0 14px;
 }
-.stat{
-  padding:20px;border-radius:14px;
-  background:linear-gradient(145deg,#ffffff12,#ffffff06);
-  border:1px solid #ffffff19;
+.actions {display:flex;gap:8px;flex-wrap:wrap}
+.package-list {display:grid;gap:12px;margin-top:18px}
+.package {
+  padding:16px;border:1px solid var(--line);
+  background:#07182e99;border-radius:14px;
+  display:flex;justify-content:space-between;
+  gap:14px;align-items:center;flex-wrap:wrap;
 }
-.stat small{color:var(--muted);font-size:12px}
-.stat strong{
-  display:block;font-family:'Outfit',sans-serif;
-  font-size:25px;margin-top:10px;
+.package h3 {margin:0 0 6px}
+.package p {margin:4px 0;color:var(--muted);font-size:13px}
+.price {font-size:19px;font-weight:800;color:#8ac5ff}
+.status {
+  display:inline-block;padding:5px 9px;
+  border-radius:30px;font-size:11px;font-weight:700;
 }
-.stat .icon{font-size:20px}
-.content-card{
-  background:#102542;
-  border:1px solid #ffffff18;
-  border-radius:15px;padding:23px;
-  margin-bottom:20px;
-}
-.content-card h2{
-  font-family:'Outfit',sans-serif;
-  font-size:19px;margin-bottom:10px;
-}
-.content-card p{
-  color:var(--muted);font-size:13px;line-height:1.7;
-}
-.notice{
-  border-left:3px solid var(--cyan);
-  padding:13px 15px;background:#1769df18;
-  color:#c9e5ff;font-size:12px;
-  line-height:1.7;border-radius:5px;
-}
-.section-title{
-  font-family:'Outfit',sans-serif;
-  font-size:23px;margin-bottom:18px;
-}
-.mobile-menu{display:none}
-footer{
-  color:#8199b8;font-size:11px;
-  padding:20px 0;text-align:center;
-}
-@media(max-width:900px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:650px){
-  .topbar{padding:0 14px}
-  .topbar .brand{font-size:15px}
-  .admin-label{display:none}
-  .layout{display:block}
-  .sidebar{
-    width:100%;display:flex;overflow-x:auto;
-    padding:10px;gap:5px;border-right:0;
-    border-bottom:1px solid #ffffff15;
-  }
-  .side-title{display:none}
-  .nav-button{
-    width:auto;white-space:nowrap;
-    margin:0;padding:11px;
-  }
-  .main{padding:22px 15px}
-  .welcome h1{font-size:24px}
-  .stats{gap:10px}
-  .stat{padding:15px}
-  .stat strong{font-size:21px}
-  .login-card{padding:25px}
+.active {background:#075a49;color:#a5f5d9}
+.inactive {background:#633344;color:#ffd0d8}
+.empty {text-align:center;color:var(--muted);padding:28px}
+#dashboard {padding-bottom:40px}
+@media(max-width:650px) {
+  .stats {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  .section {padding:16px}
+  .login-box {padding:24px}
 }
 </style>
 </head>
 
 <body>
-<div class="background"></div>
-<div class="glow"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
 
-<!-- ADMIN LOGIN -->
-<section class="login-screen" id="loginScreen">
-  <div class="login-card">
-    <div class="brand">
-      PIXEL DIGITAL SOLUTIONS
-      <span>ADMINISTRATION PORTAL</span>
-    </div>
-
-    <h1>Administrator Login</h1>
-    <p class="subtitle">Sign in using your administrator credentials.</p>
+<section class="login-wrap" id="loginScreen">
+  <div class="panel login-box">
+    <div class="logo">PIXEL DIGITAL SOLUTIONS</div>
+    <p class="subtitle">SECURE ADMINISTRATION PORTAL</p>
+    <h2>Administrator Login</h2>
 
     <form id="loginForm">
       <div class="field">
-        <label for="email">Administrator Email</label>
-        <input id="email" type="email" placeholder="admin@example.com"
-          autocomplete="username" required>
+        <label for="email">Administrator email</label>
+        <input id="email" type="email" required autocomplete="username">
       </div>
-
       <div class="field">
         <label for="password">Password</label>
-        <input id="password" type="password"
-          placeholder="Enter your password"
-          autocomplete="current-password" required>
+        <input id="password" type="password" required autocomplete="current-password">
       </div>
-
-      <button class="primary" id="loginButton" type="submit">
-        Secure Login →
-      </button>
-
-      <div class="message" id="loginMessage" role="alert"></div>
+      <button class="btn full" id="loginButton">Sign in securely</button>
     </form>
-
-    <p class="security-note">
-      <span>🔒</span> Restricted administrator access.<br>
-      Never share your password or login token.
-    </p>
+    <div id="loginMessage" class="message"></div>
+    <p class="subtitle">Authorized administrators only.</p>
   </div>
 </section>
 
-<!-- DASHBOARD -->
-<section class="dashboard hidden" id="dashboard">
-  <header class="topbar">
-    <div class="brand">
-      PIXEL DIGITAL SOLUTIONS
-      <span>ADMIN DASHBOARD</span>
+<section id="dashboard" class="hidden">
+  <header>
+    <div>
+      <div class="logo">PIXEL DIGITAL SOLUTIONS</div>
+      <div class="subtitle">ADMIN CONTROL CENTER</div>
     </div>
-
-    <div class="top-actions">
-      <span class="admin-label" id="adminName">Administrator</span>
-      <button class="logout" id="logoutButton">Sign Out</button>
+    <div class="header-right">
+      <span class="subtitle">Administrator</span>
+      <button class="btn btn-muted" id="logoutButton">Logout</button>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="side-title">MAIN MENU</div>
+  <main>
+    <div class="welcome">
+      <h1>Package Management</h1>
+      <p>Manage Safaricom and Airtel data and minutes packages.</p>
+    </div>
 
-      <button class="nav-button active" data-page="overview">
-        <span>📊</span> Overview
-      </button>
+    <div class="stats">
+      <div class="panel stat">
+        <small>Total packages</small>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="panel stat">
+        <small>Active packages</small>
+        <strong id="activeCount">0</strong>
+      </div>
+      <div class="panel stat">
+        <small>Inactive packages</small>
+        <strong id="inactiveCount">0</strong>
+      </div>
+    </div>
 
-      <button class="nav-button" data-page="packages">
-        <span>📦</span> Packages
-      </button>
-
-      <button class="nav-button" data-page="orders">
-        <span>🛒</span> Orders
-      </button>
-
-      <button class="nav-button" data-page="payments">
-        <span>💳</span> Payments
-      </button>
-
-      <button class="nav-button" data-page="deliveries">
-        <span>📡</span> Deliveries
-      </button>
-
-      <button class="nav-button" data-page="suppliers">
-        <span>🔌</span> Suppliers
-      </button>
-
-      <button class="nav-button" data-page="settings">
-        <span>⚙️</span> Settings
-      </button>
-    </aside>
-
-    <main class="main">
-      <div class="welcome">
-        <div>
-          <h1 id="pageHeading">Dashboard Overview</h1>
-          <p>Manage your data and airtime vending platform.</p>
-        </div>
-        <span class="status">● Authenticated</span>
+    <section class="panel section" id="formSection">
+      <div class="section-head">
+        <h2 id="formTitle">Add a new package</h2>
+        <button class="btn btn-muted" id="resetButton" type="button">Clear form</button>
       </div>
 
-      <div id="overviewPage">
-        <div class="stats">
-          <div class="stat">
-            <span class="icon">📦</span>
-            <small>Total Packages</small>
-            <strong>—</strong>
+      <form id="packageForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="network">Network</label>
+            <select id="network" required>
+              <option value="SAFARICOM">Safaricom</option>
+              <option value="AIRTEL">Airtel</option>
+            </select>
           </div>
-          <div class="stat">
-            <span class="icon">🛒</span>
-            <small>Total Orders</small>
-            <strong>—</strong>
+
+          <div class="field">
+            <label for="serviceType">Service</label>
+            <select id="serviceType" required>
+              <option value="DATA">Data bundles</option>
+              <option value="MINUTES">Minutes</option>
+            </select>
           </div>
-          <div class="stat">
-            <span class="icon">💰</span>
-            <small>Confirmed Revenue</small>
-            <strong>—</strong>
+
+          <div class="field">
+            <label for="packageName">Package name</label>
+            <input id="packageName" maxlength="120" required
+              placeholder="e.g. 1GB Daily">
           </div>
-          <div class="stat">
-            <span class="icon">📡</span>
-            <small>Successful Deliveries</small>
-            <strong>—</strong>
+
+          <div class="field">
+            <label for="price">Selling price (KSh)</label>
+            <input id="price" type="number" min="0.01"
+              max="1000000" step="0.01" required placeholder="e.g. 50">
+          </div>
+
+          <div class="field">
+            <label for="supplierCode">Supplier package code (optional)</label>
+            <input id="supplierCode" maxlength="120"
+              placeholder="Supplier code">
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <input id="description" placeholder="e.g. Valid for 24 hours">
           </div>
         </div>
 
-        <div class="content-card">
-          <h2>Welcome to your control centre</h2>
-          <p>
-            Your administrator login has been authenticated.
-            This dashboard is ready for the package, order,
-            payment and supplier management modules.
-          </p>
+        <div class="actions">
+          <button class="btn btn-green" id="saveButton">Save package</button>
+          <button class="btn btn-muted hidden" id="cancelEdit"
+            type="button">Cancel editing</button>
         </div>
+      </form>
+      <div id="formMessage" class="message"></div>
+    </section>
 
-        <div class="notice">
-          <strong>Integration status:</strong>
-          The dashboard interface is ready, but live package
-          statistics, payments and delivery information are not
-          connected yet. No live sales figures are being displayed.
-        </div>
+    <section class="panel section">
+      <div class="section-head">
+        <h2>Available packages</h2>
+        <button class="btn btn-muted" id="refreshButton">Refresh</button>
       </div>
-
-      <div id="otherPage" class="hidden">
-        <div class="content-card">
-          <h2 id="sectionHeading">Management</h2>
-          <p id="sectionDescription"></p>
-        </div>
-        <div class="notice">
-          This module is not connected to the backend yet.
-          We will implement its protected API before enabling
-          any management actions.
-        </div>
+      <div id="packageList" class="package-list">
+        <div class="empty">Loading packages...</div>
       </div>
-
-      <footer>PIXEL DIGITAL SOLUTIONS · Administrator Portal</footer>
-    </main>
-  </div>
+      <div id="listMessage" class="message"></div>
+    </section>
+  </main>
 </section>
 
 <script>
 const API = "https://pixel-digital-solutions.onrender.com/api";
-const TOKEN_KEY = "pixel_admin_session";
+const SESSION_KEY = "pixel_admin_session";
 
-const loginScreen = document.getElementById("loginScreen");
-const dashboard = document.getElementById("dashboard");
-const loginForm = document.getElementById("loginForm");
-const loginButton = document.getElementById("loginButton");
-const loginMessage = document.getElementById("loginMessage");
+let token = sessionStorage.getItem(SESSION_KEY);
+let packages = [];
+let editingId = null;
 
-function showMessage(text, type) {
-  loginMessage.textContent = text;
-  loginMessage.className = "message show " + type;
+const $ = id => document.getElementById(id);
+
+function showMessage(element, message, type = "error") {
+  element.textContent = message;
+  element.className = "message " + type;
 }
 
-function showDashboard(admin) {
-  loginScreen.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-
-  const name = admin && (admin.name || admin.email);
-  document.getElementById("adminName").textContent =
-    name || "Administrator";
+function clearMessage(element) {
+  element.textContent = "";
+  element.className = "message";
 }
 
-function showLogin() {
-  dashboard.classList.add("hidden");
-  loginScreen.classList.remove("hidden");
-  sessionStorage.removeItem(TOKEN_KEY);
-}
-
-async function verifySession(token) {
-  const response = await fetch(API + "/admin/auth/me", {
-    method: "GET",
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
     headers: {
-      "Authorization": "Bearer " + token
+      "Content-Type": "application/json",
+      ...(token ? {Authorization: "Bearer " + token} : {}),
+      ...(options.headers || {})
     }
   });
 
-  if (!response.ok) {
-    throw new Error("Your session has expired. Please sign in again.");
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("The server returned an unreadable response.");
   }
 
-  const result = await response.json();
-  return result.admin || result.user || result;
+  if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+      logout();
+    }
+    throw new Error(data.message || "Request failed.");
+  }
+
+  return data;
 }
 
-loginForm.addEventListener("submit", async function(event) {
+function showDashboard() {
+  $("loginScreen").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+}
+
+function showLogin() {
+  $("dashboard").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+}
+
+function logout() {
+  token = null;
+  sessionStorage.removeItem(SESSION_KEY);
+  showLogin();
+}
+
+$("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  loginButton.disabled = true;
-  loginButton.textContent = "Signing in...";
-  loginMessage.className = "message";
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  const button = $("loginButton");
+  const message = $("loginMessage");
+  clearMessage(message);
+  button.disabled = true;
+  button.textContent = "Signing in...";
 
   try {
     const response = await fetch(API + "/admin/auth/login", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ email, password })
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        email: $("email").value.trim(),
+        password: $("password").value
+      })
     });
 
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.message || result.error ||
-        "Login failed. Check your email and password.");
+      throw new Error(result.message || "Login failed.");
     }
 
-    const token = result.token || result.accessToken;
+    const newToken = result.token || result.accessToken;
 
-    if (!token) {
-      throw new Error("The server did not return a login token.");
+    if (!newToken) {
+      throw new Error("Login response did not contain an authentication token.");
     }
 
-    sessionStorage.setItem(TOKEN_KEY, token);
+    token = newToken;
 
-    const admin = await verifySession(token);
-    showDashboard(admin);
+    // Verify the administrator session with the backend.
+    await apiRequest("/admin/auth/me");
 
-    loginForm.reset();
+    sessionStorage.setItem(SESSION_KEY, token);
+    showDashboard();
+    await loadPackages();
 
-  } catch(error) {
-    sessionStorage.removeItem(TOKEN_KEY);
-    showMessage(error.message || "Unable to connect to the server.", "error");
+  } catch (error) {
+    token = null;
+    sessionStorage.removeItem(SESSION_KEY);
+    showMessage(message, error.message);
   } finally {
-    loginButton.disabled = false;
-    loginButton.textContent = "Secure Login →";
+    button.disabled = false;
+    button.textContent = "Sign in securely";
   }
 });
 
-document.getElementById("logoutButton").addEventListener("click", function() {
-  showLogin();
-});
+$("logoutButton").addEventListener("click", logout);
 
-const sections = {
-  overview: {
-    title: "Dashboard Overview",
-    description: "Your platform overview and activity summary."
-  },
-  packages: {
-    title: "Package Management",
-    description: "Create and manage Safaricom and Airtel data, airtime and minutes packages."
-  },
-  orders: {
-    title: "Customer Orders",
-    description: "Review customer orders, recipients and order statuses."
-  },
-  payments: {
-    title: "M-Pesa Payments",
-    description: "Monitor payment requests, confirmations and failed transactions."
-  },
-  deliveries: {
-    title: "Delivery Management",
-    description: "Monitor supplier delivery attempts and successful fulfilment."
-  },
-  suppliers: {
-    title: "Supplier Integration",
-    description: "Configure approved supplier connections and API settings securely."
-  },
-  settings: {
-    title: "Platform Settings",
-    description: "Manage platform configuration and administrator preferences."
-  }
-};
-
-document.querySelectorAll(".nav-button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-button").forEach(item =>
-      item.classList.remove("active")
-    );
-
-    button.classList.add("active");
-
-    const page = button.dataset.page;
-    const section = sections[page];
-
-    document.getElementById("pageHeading").textContent = section.title;
-
-    const isOverview = page === "overview";
-    document.getElementById("overviewPage").classList.toggle("hidden", !isOverview);
-    document.getElementById("otherPage").classList.toggle("hidden", isOverview);
-
-    document.getElementById("sectionHeading").textContent = section.title;
-    document.getElementById("sectionDescription").textContent = section.description;
+function money(value) {
+  return "KSh " + Number(value).toLocaleString("en-KE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
   });
+}
+
+function updateStats() {
+  const active = packages.filter(p => p.is_active === true).length;
+
+  $("totalCount").textContent = packages.length;
+  $("activeCount").textContent = active;
+  $("inactiveCount").textContent = packages.length - active;
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function renderPackages() {
+  const list = $("packageList");
+  list.replaceChildren();
+
+  if (!packages.length) {
+    list.append(makeElement("div", "empty",
+      "No packages added yet. Use the form above to add your first package."));
+    updateStats();
+    return;
+  }
+
+  packages.forEach(pkg => {
+    const card = makeElement("div", "package");
+    const details = makeElement("div");
+    const title = makeElement("h3", "", pkg.name);
+    const description = makeElement("p", "",
+      pkg.network + " • " + pkg.service_type +
+      (pkg.description ? " • " + pkg.description : ""));
+    const price = makeElement("div", "price", money(pkg.price));
+    const status = makeElement("span",
+      "status " + (pkg.is_active ? "active" : "inactive"),
+      pkg.is_active ? "ACTIVE" : "INACTIVE");
+
+    details.append(title, description, price, status);
+
+    const actions = makeElement("div", "actions");
+
+    const editButton = makeElement("button", "btn btn-muted", "Edit");
+    editButton.type = "button";
+    editButton.addEventListener("click", () => editPackage(pkg));
+
+    const statusButton = makeElement(
+      "button",
+      "btn " + (pkg.is_active ? "btn-danger" : "btn-green"),
+      pkg.is_active ? "Deactivate" : "Activate"
+    );
+    statusButton.type = "button";
+    statusButton.addEventListener("click", () => changeStatus(pkg));
+
+    actions.append(editButton, statusButton);
+    card.append(details, actions);
+    list.append(card);
+  });
+
+  updateStats();
+}
+
+async function loadPackages() {
+  const listMessage = $("listMessage");
+  clearMessage(listMessage);
+  $("packageList").replaceChildren(
+    makeElement("div", "empty", "Loading packages...")
+  );
+
+  try {
+    const result = await apiRequest("/admin/packages");
+    packages = result.packages || [];
+    renderPackages();
+  } catch (error) {
+    $("packageList").replaceChildren(
+      makeElement("div", "empty", error.message)
+    );
+  }
+}
+
+function editPackage(pkg) {
+  editingId = pkg.id;
+
+  $("network").value = pkg.network;
+  $("serviceType").value = pkg.service_type;
+  $("packageName").value = pkg.name;
+  $("price").value = pkg.price;
+  $("description").value = pkg.description || "";
+  $("supplierCode").value = pkg.supplier_code || "";
+
+  $("formTitle").textContent = "Edit package";
+  $("saveButton").textContent = "Update package";
+  $("cancelEdit").classList.remove("hidden");
+  clearMessage($("formMessage"));
+
+  $("formSection").scrollIntoView({behavior: "smooth"});
+}
+
+function resetForm() {
+  editingId = null;
+  $("packageForm").reset();
+  $("formTitle").textContent = "Add a new package";
+  $("saveButton").textContent = "Save package";
+  $("cancelEdit").classList.add("hidden");
+  clearMessage($("formMessage"));
+}
+
+$("resetButton").addEventListener("click", resetForm);
+$("cancelEdit").addEventListener("click", resetForm);
+$("refreshButton").addEventListener("click", loadPackages);
+
+$("packageForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("saveButton");
+  const message = $("formMessage");
+  clearMessage(message);
+
+  const data = {
+    network: $("network").value,
+    service_type: $("serviceType").value,
+    name: $("packageName").value.trim(),
+    price: Number($("price").value),
+    description: $("description").value.trim(),
+    supplier_code: $("supplierCode").value.trim()
+  };
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const path = editingId
+      ? "/admin/packages/" + editingId
+      : "/admin/packages";
+
+    const result = await apiRequest(path, {
+      method: editingId ? "PUT" : "POST",
+      body: JSON.stringify(data)
+    });
+
+    showMessage(message, result.message || "Package saved.", "success");
+    resetForm();
+    await loadPackages();
+
+  } catch (error) {
+    showMessage(message, error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = editingId ? "Update package" : "Save package";
+  }
 });
 
-// Restore a valid administrator session for this browser tab.
-(async function restoreSession() {
-  const token = sessionStorage.getItem(TOKEN_KEY);
+async function changeStatus(pkg) {
+  const nextStatus = !pkg.is_active;
+  const action = nextStatus ? "activate" : "deactivate";
+
+  if (!confirm("Are you sure you want to " + action + " " + pkg.name + "?")) {
+    return;
+  }
+
+  try {
+    await apiRequest("/admin/packages/" + pkg.id + "/status", {
+      method: "PATCH",
+      body: JSON.stringify({is_active: nextStatus})
+    });
+
+    await loadPackages();
+  } catch (error) {
+    showMessage($("listMessage"), error.message);
+  }
+}
+
+async function restoreSession() {
   if (!token) return;
 
   try {
-    const admin = await verifySession(token);
-    showDashboard(admin);
-  } catch(error) {
-    sessionStorage.removeItem(TOKEN_KEY);
-    showMessage("Please sign in again. Your session is no longer valid.", "error");
+    await apiRequest("/admin/auth/me");
+    showDashboard();
+    await loadPackages();
+  } catch {
+    logout();
   }
-})();
+}
+
+restoreSession();
 </script>
 </body>
 </html>
