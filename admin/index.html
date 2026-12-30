@@ -12,147 +12,121 @@
   --navy:#071b35;
   --blue:#1769df;
   --green:#0b9b72;
-  --panel:rgba(15,35,66,.88);
+  --panel:rgba(15,35,66,.9);
   --line:rgba(255,255,255,.12);
   --muted:#a9bad2;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  color:white;
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:white;
   font-family:'DM Sans',sans-serif;
   background:
     radial-gradient(circle at 10% 15%,#153d75 0,transparent 35%),
     radial-gradient(circle at 90% 80%,#18265b 0,transparent 35%),
     linear-gradient(135deg,#040d1d,#071b35,#10163b);
 }
-button,input,select,textarea {font:inherit}
-button {cursor:pointer}
-.glow {
-  position:fixed;
-  width:220px;height:220px;
-  border-radius:50%;
-  background:#1769df;
-  filter:blur(110px);
-  opacity:.18;
-  pointer-events:none;
+button,input,select{font:inherit}
+button{cursor:pointer}
+.glow{
+  position:fixed;width:220px;height:220px;border-radius:50%;
+  background:#1769df;filter:blur(110px);opacity:.18;
+  pointer-events:none
 }
-.glow.one {top:5%;right:5%}
-.glow.two {bottom:5%;left:5%;background:#0b9b72}
-.hidden {display:none!important}
-.login-wrap {
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:20px;
+.glow.one{top:5%;right:5%}
+.glow.two{bottom:5%;left:5%;background:#0b9b72}
+.hidden{display:none!important}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;box-shadow:0 20px 70px #0006;
+  backdrop-filter:blur(18px)
 }
-.panel {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:22px;
-  box-shadow:0 20px 70px #0006;
-  backdrop-filter:blur(18px);
-}
-.login-box {width:100%;max-width:430px;padding:32px}
-.logo {
-  font-family:Outfit,sans-serif;
-  font-weight:800;
-  letter-spacing:2px;
-  font-size:24px;
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-box{width:100%;max-width:430px;padding:32px}
+.logo{
+  font-family:Outfit,sans-serif;font-weight:800;
+  letter-spacing:2px;font-size:22px;
   background:linear-gradient(90deg,#fff,#69b6ff,#8af0c4);
-  -webkit-background-clip:text;
-  color:transparent;
+  -webkit-background-clip:text;color:transparent
 }
-.subtitle {color:var(--muted);font-size:13px}
-h1,h2,h3 {font-family:Outfit,sans-serif}
-input,select,textarea {
-  width:100%;
-  padding:13px;
-  color:white;
-  background:#07182e;
-  border:1px solid var(--line);
-  border-radius:11px;
-  outline:none;
-  margin-top:7px;
+.subtitle{color:var(--muted);font-size:13px}
+h1,h2,h3{font-family:Outfit,sans-serif}
+input,select{
+  width:100%;padding:13px;color:white;background:#07182e;
+  border:1px solid var(--line);border-radius:11px;
+  outline:none;margin-top:7px
 }
-input:focus,select:focus,textarea:focus {
-  border-color:#4c9dff;
-  box-shadow:0 0 0 3px #1769df30;
+input:focus,select:focus{
+  border-color:#4c9dff;box-shadow:0 0 0 3px #1769df30
 }
-select option {background:#07182e}
-textarea {min-height:75px;resize:vertical}
-.field {margin:16px 0}
-label {font-size:13px;color:#c9d7e9;font-weight:600}
-.btn {
+select option{background:#07182e}
+.field{margin:16px 0}
+label{font-size:13px;color:#c9d7e9;font-weight:600}
+.btn{
   border:0;border-radius:11px;padding:13px 17px;
   color:white;font-weight:700;
   background:linear-gradient(110deg,#1769df,#674cf2);
-  box-shadow:0 7px 24px #1769df38;
+  box-shadow:0 7px 24px #1769df38
 }
-.btn:hover {filter:brightness(1.12)}
-.btn:disabled {opacity:.5;cursor:not-allowed}
-.btn-green {background:linear-gradient(110deg,#087b61,#0bba85)}
-.btn-muted {background:#273c5a;box-shadow:none}
-.btn-danger {background:#9f3448;box-shadow:none}
-.full {width:100%}
-.message {
-  padding:12px;border-radius:10px;
-  font-size:13px;margin-top:14px;display:none;
-  overflow-wrap:anywhere;
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-green{background:linear-gradient(110deg,#087b61,#0bba85)}
+.btn-muted{background:#273c5a;box-shadow:none}
+.btn-danger{background:#9f3448;box-shadow:none}
+.full{width:100%}
+.message{
+  padding:12px;border-radius:10px;font-size:13px;
+  margin-top:14px;display:none;overflow-wrap:anywhere
 }
-.message.error {display:block;background:#642b3a}
-.message.success {display:block;background:#075a49}
-header {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-  padding:17px 5%;border-bottom:1px solid var(--line);
-  background:#071b35b8;backdrop-filter:blur(16px);
-  position:sticky;top:0;z-index:5;
+.message.error{display:block;background:#642b3a}
+.message.success{display:block;background:#075a49}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;padding:17px 5%;
+  border-bottom:1px solid var(--line);
+  background:#071b35e8;backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:5
 }
-.header-right {display:flex;align-items:center;gap:10px}
-main {width:min(1100px,92%);margin:28px auto 60px}
-.welcome {margin-bottom:22px}
-.welcome p {color:var(--muted);margin-top:-8px}
-.stats {
+.header-right{display:flex;align-items:center;gap:10px}
+main{width:min(1100px,92%);margin:28px auto 60px}
+.welcome{margin-bottom:22px}
+.welcome p{color:var(--muted);margin-top:-8px}
+.stats{
   display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;margin-bottom:22px;
+  gap:14px;margin-bottom:22px
 }
-.stat {padding:20px}
-.stat small {color:var(--muted)}
-.stat strong {display:block;font-size:25px;margin-top:8px}
-.section {padding:22px;margin-bottom:20px}
-.section-head {
-  display:flex;align-items:center;
-  justify-content:space-between;gap:12px;flex-wrap:wrap;
+.stat{padding:20px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+.section{padding:22px;margin-bottom:20px}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap
 }
-.form-grid {
-  display:grid;grid-template-columns:1fr 1fr;gap:0 14px;
-}
-.actions {display:flex;gap:8px;flex-wrap:wrap}
-.package-list {display:grid;gap:12px;margin-top:18px}
-.package {
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.package-list{display:grid;gap:12px;margin-top:18px}
+.package{
   padding:16px;border:1px solid var(--line);
   background:#07182e99;border-radius:14px;
   display:flex;justify-content:space-between;
-  gap:14px;align-items:center;flex-wrap:wrap;
+  gap:14px;align-items:center;flex-wrap:wrap
 }
-.package h3 {margin:0 0 6px}
-.package p {margin:4px 0;color:var(--muted);font-size:13px}
-.price {font-size:19px;font-weight:800;color:#8ac5ff}
-.status {
-  display:inline-block;padding:5px 9px;
-  border-radius:30px;font-size:11px;font-weight:700;
+.package h3{margin:0 0 6px}
+.package p{margin:4px 0;color:var(--muted);font-size:13px}
+.price{font-size:19px;font-weight:800;color:#8ac5ff}
+.status{
+  display:inline-block;padding:5px 9px;border-radius:30px;
+  font-size:11px;font-weight:700
 }
-.active {background:#075a49;color:#a5f5d9}
-.inactive {background:#633344;color:#ffd0d8}
-.empty {text-align:center;color:var(--muted);padding:28px}
-#dashboard {padding-bottom:40px}
-@media(max-width:650px) {
-  .stats {grid-template-columns:1fr}
-  .form-grid {grid-template-columns:1fr}
-  .section {padding:16px}
-  .login-box {padding:24px}
+.active{background:#075a49;color:#a5f5d9}
+.inactive{background:#633344;color:#ffd0d8}
+.empty{text-align:center;color:var(--muted);padding:28px}
+#dashboard{padding-bottom:40px}
+@media(max-width:650px){
+  .stats{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .section{padding:16px}
+  .login-box{padding:24px}
 }
 </style>
 </head>
@@ -164,22 +138,11 @@ main {width:min(1100px,92%);margin:28px auto 60px}
 <section class="login-wrap" id="loginScreen">
   <div class="panel login-box">
     <div class="logo">PIXEL DIGITAL SOLUTIONS</div>
-    <p class="subtitle">SECURE ADMINISTRATION PORTAL</p>
-    <h2>Administrator Login</h2>
-
-    <form id="loginForm">
-      <div class="field">
-        <label for="email">Administrator email</label>
-        <input id="email" type="email" required autocomplete="username">
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" type="password" required autocomplete="current-password">
-      </div>
-      <button class="btn full" id="loginButton">Sign in securely</button>
-    </form>
-    <div id="loginMessage" class="message"></div>
-    <p class="subtitle">Authorized administrators only.</p>
+    <p class="subtitle">PRIVATE ADMINISTRATION PORTAL</p>
+    <h2>Verifying private access</h2>
+    <p class="subtitle" id="accessMessage">
+      Please wait while your administrator access is verified.
+    </p>
   </div>
 </section>
 
@@ -242,8 +205,8 @@ main {width:min(1100px,92%);margin:28px auto 60px}
 
           <div class="field">
             <label for="packageName">Package name</label>
-            <input id="packageName" maxlength="120" required
-              placeholder="e.g. 1GB Daily">
+            <input id="packageName" maxlength="120"
+              required placeholder="e.g. 1GB Daily">
           </div>
 
           <div class="field">
@@ -287,14 +250,28 @@ main {width:min(1100px,92%);margin:28px auto 60px}
 </section>
 
 <script>
-const API = "https://pixel-digital-solutions.onrender.com/api";
-const SESSION_KEY = "pixel_admin_session";
+"use strict";
 
-let token = sessionStorage.getItem(SESSION_KEY);
+const API = "https://pixel-digital-solutions.onrender.com/api";
+const SESSION_KEY = "pixel_admin_private_session";
+
+let token = null;
 let packages = [];
 let editingId = null;
 
 const $ = id => document.getElementById(id);
+
+// The private secret is placed after # in the URL.
+// It is not sent as part of the normal HTTP page request.
+const linkSecret = window.location.hash.slice(1);
+
+if (linkSecret) {
+  token = linkSecret;
+  sessionStorage.setItem(SESSION_KEY, token);
+  history.replaceState(null, "", window.location.pathname);
+} else {
+  token = sessionStorage.getItem(SESSION_KEY);
+}
 
 function showMessage(element, message, type = "error") {
   element.textContent = message;
@@ -304,6 +281,23 @@ function showMessage(element, message, type = "error") {
 function clearMessage(element) {
   element.textContent = "";
   element.className = "message";
+}
+
+function showDashboard() {
+  $("loginScreen").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+}
+
+function showLogin(message) {
+  $("dashboard").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+  $("accessMessage").textContent = message;
+}
+
+function logout() {
+  token = null;
+  sessionStorage.removeItem(SESSION_KEY);
+  showLogin("Your private session has ended. Open your private administrator link again.");
 }
 
 async function apiRequest(path, options = {}) {
@@ -317,6 +311,7 @@ async function apiRequest(path, options = {}) {
   });
 
   let data;
+
   try {
     data = await response.json();
   } catch {
@@ -327,79 +322,12 @@ async function apiRequest(path, options = {}) {
     if (response.status === 401 || response.status === 403) {
       logout();
     }
+
     throw new Error(data.message || "Request failed.");
   }
 
   return data;
 }
-
-function showDashboard() {
-  $("loginScreen").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-}
-
-function showLogin() {
-  $("dashboard").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-}
-
-function logout() {
-  token = null;
-  sessionStorage.removeItem(SESSION_KEY);
-  showLogin();
-}
-
-$("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const button = $("loginButton");
-  const message = $("loginMessage");
-  clearMessage(message);
-  button.disabled = true;
-  button.textContent = "Signing in...";
-
-  try {
-    const response = await fetch(API + "/admin/auth/login", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        email: $("email").value.trim(),
-        password: $("password").value
-      })
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Login failed.");
-    }
-
-    const newToken = result.token || result.accessToken;
-
-    if (!newToken) {
-      throw new Error("Login response did not contain an authentication token.");
-    }
-
-    token = newToken;
-
-    // Verify the administrator session with the backend.
-    await apiRequest("/admin/auth/me");
-
-    sessionStorage.setItem(SESSION_KEY, token);
-    showDashboard();
-    await loadPackages();
-
-  } catch (error) {
-    token = null;
-    sessionStorage.removeItem(SESSION_KEY);
-    showMessage(message, error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Sign in securely";
-  }
-});
-
-$("logoutButton").addEventListener("click", logout);
 
 function money(value) {
   return "KSh " + Number(value).toLocaleString("en-KE", {
@@ -418,8 +346,10 @@ function updateStats() {
 
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
+
   if (className) element.className = className;
   if (text !== undefined) element.textContent = text;
+
   return element;
 }
 
@@ -428,8 +358,12 @@ function renderPackages() {
   list.replaceChildren();
 
   if (!packages.length) {
-    list.append(makeElement("div", "empty",
-      "No packages added yet. Use the form above to add your first package."));
+    list.append(makeElement(
+      "div",
+      "empty",
+      "No packages added yet. Use the form above to add your first package."
+    ));
+
     updateStats();
     return;
   }
@@ -437,14 +371,23 @@ function renderPackages() {
   packages.forEach(pkg => {
     const card = makeElement("div", "package");
     const details = makeElement("div");
+
     const title = makeElement("h3", "", pkg.name);
-    const description = makeElement("p", "",
+
+    const description = makeElement(
+      "p",
+      "",
       pkg.network + " • " + pkg.service_type +
-      (pkg.description ? " • " + pkg.description : ""));
+      (pkg.description ? " • " + pkg.description : "")
+    );
+
     const price = makeElement("div", "price", money(pkg.price));
-    const status = makeElement("span",
+
+    const status = makeElement(
+      "span",
       "status " + (pkg.is_active ? "active" : "inactive"),
-      pkg.is_active ? "ACTIVE" : "INACTIVE");
+      pkg.is_active ? "ACTIVE" : "INACTIVE"
+    );
 
     details.append(title, description, price, status);
 
@@ -459,6 +402,7 @@ function renderPackages() {
       "btn " + (pkg.is_active ? "btn-danger" : "btn-green"),
       pkg.is_active ? "Deactivate" : "Activate"
     );
+
     statusButton.type = "button";
     statusButton.addEventListener("click", () => changeStatus(pkg));
 
@@ -473,6 +417,7 @@ function renderPackages() {
 async function loadPackages() {
   const listMessage = $("listMessage");
   clearMessage(listMessage);
+
   $("packageList").replaceChildren(
     makeElement("div", "empty", "Loading packages...")
   );
@@ -501,8 +446,8 @@ function editPackage(pkg) {
   $("formTitle").textContent = "Edit package";
   $("saveButton").textContent = "Update package";
   $("cancelEdit").classList.remove("hidden");
-  clearMessage($("formMessage"));
 
+  clearMessage($("formMessage"));
   $("formSection").scrollIntoView({behavior: "smooth"});
 }
 
@@ -518,13 +463,17 @@ function resetForm() {
 $("resetButton").addEventListener("click", resetForm);
 $("cancelEdit").addEventListener("click", resetForm);
 $("refreshButton").addEventListener("click", loadPackages);
+$("logoutButton").addEventListener("click", logout);
 
 $("packageForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = $("saveButton");
   const message = $("formMessage");
+
   clearMessage(message);
+
+  const wasEditing = editingId !== null;
 
   const data = {
     network: $("network").value,
@@ -539,24 +488,32 @@ $("packageForm").addEventListener("submit", async event => {
   button.textContent = "Saving...";
 
   try {
-    const path = editingId
+    const path = wasEditing
       ? "/admin/packages/" + editingId
       : "/admin/packages";
 
     const result = await apiRequest(path, {
-      method: editingId ? "PUT" : "POST",
+      method: wasEditing ? "PUT" : "POST",
       body: JSON.stringify(data)
     });
 
-    showMessage(message, result.message || "Package saved.", "success");
     resetForm();
+
+    showMessage(
+      message,
+      result.message || "Package saved successfully.",
+      "success"
+    );
+
     await loadPackages();
 
   } catch (error) {
     showMessage(message, error.message);
   } finally {
     button.disabled = false;
-    button.textContent = editingId ? "Update package" : "Save package";
+    button.textContent = editingId !== null
+      ? "Update package"
+      : "Save package";
   }
 });
 
@@ -575,20 +532,26 @@ async function changeStatus(pkg) {
     });
 
     await loadPackages();
+
   } catch (error) {
     showMessage($("listMessage"), error.message);
   }
 }
 
 async function restoreSession() {
-  if (!token) return;
+  if (!token) {
+    showLogin("Private access link required. Open your saved administrator link.");
+    return;
+  }
 
   try {
     await apiRequest("/admin/auth/me");
     showDashboard();
     await loadPackages();
-  } catch {
+
+  } catch (error) {
     logout();
+    showLogin("Private link invalid or unavailable. Check your Render configuration.");
   }
 }
 
