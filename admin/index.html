@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b35">
+<title>Admin Dashboard | PIXEL DIGITAL SOLUTIONS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#071b35;
+  --blue:#1769df;
+  --cyan:#35d5ff;
+  --purple:#965cff;
+  --green:#0bdb9c;
+  --bg:#07152a;
+  --panel:#102542;
+  --muted:#a9bdd6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:white;
+  min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.background{
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 10% 10%,#17417b66,transparent 35%),
+    radial-gradient(circle at 90% 80%,#652d9950,transparent 35%),
+    var(--bg);
+}
+.glow{
+  position:fixed;width:280px;height:280px;
+  background:#1769df;filter:blur(130px);
+  opacity:.15;top:20%;right:5%;z-index:-1;
+}
+.brand{
+  font-family:'Outfit',sans-serif;
+  font-size:21px;font-weight:800;
+}
+.brand span{
+  display:block;font-size:10px;
+  color:var(--cyan);letter-spacing:3px;
+}
+.login-screen{
+  min-height:100vh;display:grid;
+  place-items:center;padding:20px;
+}
+.login-card{
+  width:min(430px,100%);
+  padding:35px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#ffffff15,#ffffff07);
+  border:1px solid #ffffff25;
+  box-shadow:0 25px 70px #0007;
+  backdrop-filter:blur(15px);
+}
+.login-card .brand{text-align:center;margin-bottom:28px}
+.login-card h1{
+  font-family:'Outfit',sans-serif;
+  font-size:27px;text-align:center;margin-bottom:8px;
+}
+.subtitle{
+  text-align:center;color:var(--muted);
+  font-size:13px;margin-bottom:28px;
+}
+label{
+  display:block;font-size:13px;
+  font-weight:700;margin-bottom:8px;
+}
+.field{margin-bottom:19px}
+input{
+  width:100%;padding:14px;
+  border:1px solid #ffffff30;
+  border-radius:10px;background:#071b35;
+  color:white;outline:none;
+}
+input:focus{border-color:var(--cyan);box-shadow:0 0 12px #1769df55}
+.primary{
+  border:0;border-radius:10px;
+  padding:14px 18px;
+  background:linear-gradient(100deg,var(--blue),var(--purple));
+  color:white;font-weight:800;
+  box-shadow:0 0 20px #1769df44;
+}
+.login-card .primary{width:100%}
+.primary:disabled{opacity:.6;cursor:wait}
+.message{
+  display:none;padding:12px;
+  border-radius:9px;margin-top:16px;
+  font-size:13px;line-height:1.5;
+}
+.message.show{display:block}
+.message.error{background:#ff424222;color:#ffc1c1;border:1px solid #ff626266}
+.message.success{background:#0bdb9c22;color:#a6ffdf;border:1px solid #0bdb9c66}
+.security-note{
+  text-align:center;color:#8fa7c4;
+  font-size:11px;margin-top:22px;line-height:1.6;
+}
+
+/* Dashboard */
+.dashboard{min-height:100vh}
+.topbar{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 25px;
+  background:#071b35dd;
+  border-bottom:1px solid #ffffff15;
+  position:sticky;top:0;z-index:5;
+  backdrop-filter:blur(15px);
+}
+.top-actions{display:flex;align-items:center;gap:12px}
+.admin-label{font-size:12px;color:var(--muted)}
+.logout{
+  border:1px solid #ffffff35;
+  background:#ffffff0a;color:white;
+  padding:10px 15px;border-radius:8px;
+}
+.layout{display:flex;min-height:calc(100vh - 76px)}
+.sidebar{
+  width:235px;flex-shrink:0;
+  padding:25px 15px;
+  border-right:1px solid #ffffff13;
+  background:#091a31;
+}
+.side-title{
+  font-size:10px;letter-spacing:2px;
+  color:#829bb9;padding:8px 12px 15px;
+}
+.nav-button{
+  width:100%;display:flex;align-items:center;
+  gap:12px;text-align:left;
+  padding:13px 12px;margin-bottom:5px;
+  border:1px solid transparent;border-radius:9px;
+  color:#c2d3e9;background:transparent;
+  font-size:13px;font-weight:600;
+}
+.nav-button:hover,.nav-button.active{
+  color:white;background:#1769df33;
+  border-color:#3989ff55;
+}
+.nav-button span{font-size:17px}
+.main{padding:30px;flex:1;min-width:0}
+.welcome{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-bottom:28px;
+}
+.welcome h1{
+  font-family:'Outfit',sans-serif;
+  font-size:29px;margin-bottom:5px;
+}
+.welcome p{color:var(--muted);font-size:13px}
+.status{
+  padding:8px 12px;border-radius:30px;
+  color:#a6ffdf;background:#0bdb9c18;
+  border:1px solid #0bdb9c55;font-size:11px;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-bottom:28px;
+}
+.stat{
+  padding:20px;border-radius:14px;
+  background:linear-gradient(145deg,#ffffff12,#ffffff06);
+  border:1px solid #ffffff19;
+}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{
+  display:block;font-family:'Outfit',sans-serif;
+  font-size:25px;margin-top:10px;
+}
+.stat .icon{font-size:20px}
+.content-card{
+  background:#102542;
+  border:1px solid #ffffff18;
+  border-radius:15px;padding:23px;
+  margin-bottom:20px;
+}
+.content-card h2{
+  font-family:'Outfit',sans-serif;
+  font-size:19px;margin-bottom:10px;
+}
+.content-card p{
+  color:var(--muted);font-size:13px;line-height:1.7;
+}
+.notice{
+  border-left:3px solid var(--cyan);
+  padding:13px 15px;background:#1769df18;
+  color:#c9e5ff;font-size:12px;
+  line-height:1.7;border-radius:5px;
+}
+.section-title{
+  font-family:'Outfit',sans-serif;
+  font-size:23px;margin-bottom:18px;
+}
+.mobile-menu{display:none}
+footer{
+  color:#8199b8;font-size:11px;
+  padding:20px 0;text-align:center;
+}
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .topbar{padding:0 14px}
+  .topbar .brand{font-size:15px}
+  .admin-label{display:none}
+  .layout{display:block}
+  .sidebar{
+    width:100%;display:flex;overflow-x:auto;
+    padding:10px;gap:5px;border-right:0;
+    border-bottom:1px solid #ffffff15;
+  }
+  .side-title{display:none}
+  .nav-button{
+    width:auto;white-space:nowrap;
+    margin:0;padding:11px;
+  }
+  .main{padding:22px 15px}
+  .welcome h1{font-size:24px}
+  .stats{gap:10px}
+  .stat{padding:15px}
+  .stat strong{font-size:21px}
+  .login-card{padding:25px}
+}
+</style>
+</head>
+
+<body>
+<div class="background"></div>
+<div class="glow"></div>
+
+<!-- ADMIN LOGIN -->
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="brand">
+      PIXEL DIGITAL SOLUTIONS
+      <span>ADMINISTRATION PORTAL</span>
+    </div>
+
+    <h1>Administrator Login</h1>
+    <p class="subtitle">Sign in using your administrator credentials.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Administrator Email</label>
+        <input id="email" type="email" placeholder="admin@example.com"
+          autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password" required>
+      </div>
+
+      <button class="primary" id="loginButton" type="submit">
+        Secure Login →
+      </button>
+
+      <div class="message" id="loginMessage" role="alert"></div>
+    </form>
+
+    <p class="security-note">
+      <span>🔒</span> Restricted administrator access.<br>
+      Never share your password or login token.
+    </p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard hidden" id="dashboard">
+  <header class="topbar">
+    <div class="brand">
+      PIXEL DIGITAL SOLUTIONS
+      <span>ADMIN DASHBOARD</span>
+    </div>
+
+    <div class="top-actions">
+      <span class="admin-label" id="adminName">Administrator</span>
+      <button class="logout" id="logoutButton">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">MAIN MENU</div>
+
+      <button class="nav-button active" data-page="overview">
+        <span>📊</span> Overview
+      </button>
+
+      <button class="nav-button" data-page="packages">
+        <span>📦</span> Packages
+      </button>
+
+      <button class="nav-button" data-page="orders">
+        <span>🛒</span> Orders
+      </button>
+
+      <button class="nav-button" data-page="payments">
+        <span>💳</span> Payments
+      </button>
+
+      <button class="nav-button" data-page="deliveries">
+        <span>📡</span> Deliveries
+      </button>
+
+      <button class="nav-button" data-page="suppliers">
+        <span>🔌</span> Suppliers
+      </button>
+
+      <button class="nav-button" data-page="settings">
+        <span>⚙️</span> Settings
+      </button>
+    </aside>
+
+    <main class="main">
+      <div class="welcome">
+        <div>
+          <h1 id="pageHeading">Dashboard Overview</h1>
+          <p>Manage your data and airtime vending platform.</p>
+        </div>
+        <span class="status">● Authenticated</span>
+      </div>
+
+      <div id="overviewPage">
+        <div class="stats">
+          <div class="stat">
+            <span class="icon">📦</span>
+            <small>Total Packages</small>
+            <strong>—</strong>
+          </div>
+          <div class="stat">
+            <span class="icon">🛒</span>
+            <small>Total Orders</small>
+            <strong>—</strong>
+          </div>
+          <div class="stat">
+            <span class="icon">💰</span>
+            <small>Confirmed Revenue</small>
+            <strong>—</strong>
+          </div>
+          <div class="stat">
+            <span class="icon">📡</span>
+            <small>Successful Deliveries</small>
+            <strong>—</strong>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h2>Welcome to your control centre</h2>
+          <p>
+            Your administrator login has been authenticated.
+            This dashboard is ready for the package, order,
+            payment and supplier management modules.
+          </p>
+        </div>
+
+        <div class="notice">
+          <strong>Integration status:</strong>
+          The dashboard interface is ready, but live package
+          statistics, payments and delivery information are not
+          connected yet. No live sales figures are being displayed.
+        </div>
+      </div>
+
+      <div id="otherPage" class="hidden">
+        <div class="content-card">
+          <h2 id="sectionHeading">Management</h2>
+          <p id="sectionDescription"></p>
+        </div>
+        <div class="notice">
+          This module is not connected to the backend yet.
+          We will implement its protected API before enabling
+          any management actions.
+        </div>
+      </div>
+
+      <footer>PIXEL DIGITAL SOLUTIONS · Administrator Portal</footer>
+    </main>
+  </div>
+</section>
+
+<script>
+const API = "https://pixel-digital-solutions.onrender.com/api";
+const TOKEN_KEY = "pixel_admin_session";
+
+const loginScreen = document.getElementById("loginScreen");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const loginButton = document.getElementById("loginButton");
+const loginMessage = document.getElementById("loginMessage");
+
+function showMessage(text, type) {
+  loginMessage.textContent = text;
+  loginMessage.className = "message show " + type;
+}
+
+function showDashboard(admin) {
+  loginScreen.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+
+  const name = admin && (admin.name || admin.email);
+  document.getElementById("adminName").textContent =
+    name || "Administrator";
+}
+
+function showLogin() {
+  dashboard.classList.add("hidden");
+  loginScreen.classList.remove("hidden");
+  sessionStorage.removeItem(TOKEN_KEY);
+}
+
+async function verifySession(token) {
+  const response = await fetch(API + "/admin/auth/me", {
+    method: "GET",
+    headers: {
+      "Authorization": "Bearer " + token
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error("Your session has expired. Please sign in again.");
+  }
+
+  const result = await response.json();
+  return result.admin || result.user || result;
+}
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  loginButton.disabled = true;
+  loginButton.textContent = "Signing in...";
+  loginMessage.className = "message";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    const response = await fetch(API + "/admin/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || result.error ||
+        "Login failed. Check your email and password.");
+    }
+
+    const token = result.token || result.accessToken;
+
+    if (!token) {
+      throw new Error("The server did not return a login token.");
+    }
+
+    sessionStorage.setItem(TOKEN_KEY, token);
+
+    const admin = await verifySession(token);
+    showDashboard(admin);
+
+    loginForm.reset();
+
+  } catch(error) {
+    sessionStorage.removeItem(TOKEN_KEY);
+    showMessage(error.message || "Unable to connect to the server.", "error");
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Secure Login →";
+  }
+});
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+  showLogin();
+});
+
+const sections = {
+  overview: {
+    title: "Dashboard Overview",
+    description: "Your platform overview and activity summary."
+  },
+  packages: {
+    title: "Package Management",
+    description: "Create and manage Safaricom and Airtel data, airtime and minutes packages."
+  },
+  orders: {
+    title: "Customer Orders",
+    description: "Review customer orders, recipients and order statuses."
+  },
+  payments: {
+    title: "M-Pesa Payments",
+    description: "Monitor payment requests, confirmations and failed transactions."
+  },
+  deliveries: {
+    title: "Delivery Management",
+    description: "Monitor supplier delivery attempts and successful fulfilment."
+  },
+  suppliers: {
+    title: "Supplier Integration",
+    description: "Configure approved supplier connections and API settings securely."
+  },
+  settings: {
+    title: "Platform Settings",
+    description: "Manage platform configuration and administrator preferences."
+  }
+};
+
+document.querySelectorAll(".nav-button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav-button").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    const page = button.dataset.page;
+    const section = sections[page];
+
+    document.getElementById("pageHeading").textContent = section.title;
+
+    const isOverview = page === "overview";
+    document.getElementById("overviewPage").classList.toggle("hidden", !isOverview);
+    document.getElementById("otherPage").classList.toggle("hidden", isOverview);
+
+    document.getElementById("sectionHeading").textContent = section.title;
+    document.getElementById("sectionDescription").textContent = section.description;
+  });
+});
+
+// Restore a valid administrator session for this browser tab.
+(async function restoreSession() {
+  const token = sessionStorage.getItem(TOKEN_KEY);
+  if (!token) return;
+
+  try {
+    const admin = await verifySession(token);
+    showDashboard(admin);
+  } catch(error) {
+    sessionStorage.removeItem(TOKEN_KEY);
+    showMessage("Please sign in again. Your session is no longer valid.", "error");
+  }
+})();
+</script>
+</body>
+</html>
